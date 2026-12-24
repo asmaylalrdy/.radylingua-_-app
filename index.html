@@ -460,7 +460,9 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 
 <script>
 const STORAGE_KEY="rady_state_v8";
+const LESSON_CACHE_KEY="rady_lessons_v1";
 let state=loadState(),currentUser=null,piReady=false,currentLevel="beginner",lessonIndex=1,currentTopic="doctor",selectedChallenge=[];
+let lessonCache=loadLessonCache(),lessonToken=0,sending=false;
 const challengeTarget=["I","want","to","learn","English"];
 
 const topicsData={
@@ -485,38 +487,22 @@ const phraseDictionary=[
   {ar:"شكرا لك",en:"Thank you very much."}
 ];
 
+/* قوائم احتياطية تُستخدم فقط إذا تعذر الاتصال بالذكاء الاصطناعي */
 const wordBanks={
   beginner:[
-    {en:"hello",ar:"مرحبًا",noun:"greeting"},
-    {en:"water",ar:"ماء",noun:"water"},
-    {en:"book",ar:"كتاب",noun:"book"},
-    {en:"name",ar:"اسم",noun:"name"},
-    {en:"help",ar:"مساعدة",noun:"help"},
-    {en:"friend",ar:"صديق",noun:"friend"},
-    {en:"school",ar:"مدرسة",noun:"school"},
-    {en:"food",ar:"طعام",noun:"food"},
-    {en:"door",ar:"باب",noun:"door"},
-    {en:"time",ar:"وقت",noun:"time"}
+    {en:"hello",ar:"مرحبًا"},{en:"water",ar:"ماء"},{en:"book",ar:"كتاب"},{en:"name",ar:"اسم"},
+    {en:"help",ar:"مساعدة"},{en:"friend",ar:"صديق"},{en:"school",ar:"مدرسة"},{en:"food",ar:"طعام"},
+    {en:"door",ar:"باب"},{en:"time",ar:"وقت"}
   ],
   intermediate:[
-    {en:"ticket",ar:"تذكرة",noun:"ticket"},
-    {en:"price",ar:"سعر",noun:"price"},
-    {en:"address",ar:"عنوان",noun:"address"},
-    {en:"schedule",ar:"جدول",noun:"schedule"},
-    {en:"weather",ar:"طقس",noun:"weather"},
-    {en:"station",ar:"محطة",noun:"station"},
-    {en:"discount",ar:"خصم",noun:"discount"},
-    {en:"receipt",ar:"إيصال",noun:"receipt"}
+    {en:"ticket",ar:"تذكرة"},{en:"price",ar:"سعر"},{en:"address",ar:"عنوان"},{en:"schedule",ar:"جدول"},
+    {en:"weather",ar:"طقس"},{en:"station",ar:"محطة"},{en:"discount",ar:"خصم"},{en:"receipt",ar:"إيصال"}
   ],
   advanced:[
-    {en:"agreement",ar:"اتفاق",noun:"agreement"},
-    {en:"proposal",ar:"مقترح",noun:"proposal"},
-    {en:"negotiation",ar:"تفاوض",noun:"negotiation"},
-    {en:"strategy",ar:"استراتيجية",noun:"strategy"},
-    {en:"deadline",ar:"موعد نهائي",noun:"deadline"}
+    {en:"agreement",ar:"اتفاق"},{en:"proposal",ar:"مقترح"},{en:"negotiation",ar:"تفاوض"},
+    {en:"strategy",ar:"استراتيجية"},{en:"deadline",ar:"موعد نهائي"}
   ]
 };
-
 const grammarPatterns=[
   {label:"مضارع بسيط",en:w=>`I need ${w}.`,ar:w=>`أحتاج إلى ${w}.`},
   {label:"سؤال",en:w=>`Where is the ${w}?`,ar:w=>`أين ${w}؟`},
@@ -527,7 +513,19 @@ const grammarPatterns=[
 
 function loadState(){try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");return{lang:r.lang==="en"?"en":"ar",xp:+r.xp||0,streak:+r.streak||0,lastChallengeDay:r.lastChallengeDay||"",completedKeys:Array.isArray(r.completedKeys)?r.completedKeys:[],unlocked:Array.isArray(r.unlocked)?r.unlocked:[]};}catch(_){return{lang:"ar",xp:0,streak:0,lastChallengeDay:"",completedKeys:[],unlocked:[]};}}
 function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(_){}}
-window.addEventListener("load",()=>{try{if(window.Pi&&typeof window.Pi.init==="function"){window.Pi.init({version:"2.0",sandbox:true});piReady=true;}}catch(_){}selectLanguage(state.lang,true);selectChatTopic("doctor",true);updateUI();});
+function loadLessonCache(){try{const r=JSON.parse(localStorage.getItem(LESSON_CACHE_KEY)||"{}");return r&&typeof r==="object"?r:{};}catch(_){return{};}}
+function saveLessonCache(){try{localStorage.setItem(LESSON_CACHE_KEY,JSON.stringify(lessonCache));}catch(_){}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+
+window.addEventListener("load",()=>{
+  try{if(window.Pi&&typeof window.Pi.init==="function"){window.Pi.init({version:"2.0",sandbox:true});piReady=true;}}catch(_){}
+  selectLanguage(state.lang,true);
+  selectChatTopic("doctor",true);
+  updateUI();
+  const mi=document.getElementById("messageInput");
+  if(mi)mi.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendMessage();}});
+});
+
 function selectLanguage(lang,silent){state.lang=lang==="en"?"en":"ar";saveState();document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==="en"?"ltr":"rtl";document.getElementById("langArBtn").classList.toggle("selected",state.lang==="ar");document.getElementById("langEnBtn").classList.toggle("selected",state.lang==="en");if(!silent)showToast(state.lang==="en"?"English":"العربية");}
 function loginWithPi(){if(!window.Pi||!piReady){showToast("Pi SDK غير متاح — يمكنك المتابعة كضيف");return;}window.Pi.authenticate(["username","payments"],onIncompletePaymentFound).then(a=>{currentUser=a&&a.user||{username:"PiUser"};startApp(currentUser.username);}).catch(()=>showToast("فشلت مصادقة Pi"));}
 function startApp(u){document.getElementById("welcomeScreen").classList.remove("active");document.getElementById("mainApp").style.display="block";document.getElementById("bottomNav").classList.add("active");document.getElementById("welcomeUser").textContent="أهلاً بك "+u+" 👋";updateUI();openScreen("homeScreen");}
@@ -535,8 +533,10 @@ function showWelcome(){document.querySelectorAll(".screen").forEach(s=>s.classLi
 function openScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const t=document.getElementById(id);if(t)t.classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));document.getElementById("chatInput").classList.toggle("active",id==="chatScreen");if(id==="lessonsScreen")renderLesson();if(id==="chatScreen")renderChatThread();window.scrollTo({top:0,behavior:"smooth"});}
 function reloadApp(){window.location.reload();}
 
+/* ================= LESSONS (AI) ================= */
 function setLevel(lvl){currentLevel=lvl;lessonIndex=1;document.querySelectorAll(".level-tab").forEach(t=>t.classList.toggle("active",t.dataset.level===lvl));renderLesson();}
 function changeLessonIndex(d){lessonIndex=Math.max(1,lessonIndex+d);renderLesson();}
+
 function buildLesson(level,idx){
   const bank=wordBanks[level]||wordBanks.beginner;
   const pattern=grammarPatterns[(idx-1)%grammarPatterns.length];
@@ -545,64 +545,139 @@ function buildLesson(level,idx){
   const items=[];
   for(let i=0;i<count;i++){
     const base=bank[(start+i)%bank.length];
-    items.push({
-      en:base.en,
-      ar:base.ar,
-      ex:pattern.en(base.en),
-      exAr:pattern.ar(base.ar)
-    });
+    items.push({en:base.en,ar:base.ar,ex:pattern.en(base.en),exAr:pattern.ar(base.ar)});
   }
   const target=items[idx%items.length];
   const distractors=bank.filter(x=>x.ar!==target.ar).slice(0,2).map(x=>x.ar);
-  const options=[target.ar,...distractors];
-  const key=`${level}_${idx}`;
-  return {
-    key,idx,level,
-    title:`الدرس ${idx} (${pattern.label})`,
+  return{
+    key:level+"_"+idx,idx,level,
+    title:"الدرس "+idx+" ("+pattern.label+")",
     xp:40+(idx%3)*15,
     items,
-    quiz:{q:`في صيغة (${pattern.label})، ما معنى كلمة ${target.en}؟`,options,answer:target.ar}
+    quiz:{q:"في صيغة ("+pattern.label+")، ما معنى كلمة "+target.en+"؟",options:[target.ar,...distractors],answer:target.ar}
   };
 }
-function renderLesson(){
-  const l=buildLesson(currentLevel,lessonIndex);
-  const done=state.completedKeys.includes(l.key);
-  document.getElementById("lessonPagerLabel").textContent=l.title;
-  const c=document.getElementById("lessonsContainer");
-  c.innerHTML=`<div class="lesson"><div class="row"><div class="lesson-number">${l.idx}</div><div style="flex:1;"><h3>${l.title}</h3><div class="lesson-meta">+${l.xp} XP • صيغة متجددة</div></div></div>${l.items.map(it=>`<div class="word-row"><strong>${it.en}</strong> — ${it.ar}<br><span>${it.ex}</span><br><span class="muted">الترجمة: ${it.exAr}</span><br><button type="button" class="speak-btn" onclick="speakText('${esc(it.en)}')">🔊 كلمة</button><button type="button" class="speak-btn" onclick="speakText('${esc(it.ex)}')">🔊 جملة</button></div>`).join("")}<div class="quiz-box"><strong>${l.quiz.q}</strong>${l.quiz.options.map(o=>`<button type="button" class="quiz-opt" data-o="${esc(o)}">${o}</button>`).join("")}<div class="muted">${done?"✓ مكتمل":""}</div></div></div>`;
-  c.querySelectorAll(".quiz-opt").forEach(b=>b.onclick=()=>{if(b.dataset.o!==l.quiz.answer){showToast("حاول مرة أخرى");return;}if(!state.completedKeys.includes(l.key)){state.completedKeys.push(l.key);state.xp+=l.xp;saveState();updateUI();showToast("+"+l.xp+" XP");}renderLesson();});
+function validLesson(l){return !!(l&&Array.isArray(l.items)&&l.items.length>=3&&l.quiz&&Array.isArray(l.quiz.options)&&l.quiz.options.includes(l.quiz.answer));}
+
+async function getLesson(level,idx){
+  const key=level+"_"+idx;
+  if(validLesson(lessonCache[key]))return lessonCache[key];
+  const avoid=Object.values(lessonCache).filter(l=>l&&l.level===level&&Array.isArray(l.items)).flatMap(l=>l.items.map(i=>i.en)).slice(-40);
+  try{
+    const res=await fetch("/api/lesson",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level,index:idx,avoid})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!validLesson(data))throw new Error(data.error||"lesson error");
+    const l={key,idx,level,title:data.title||("الدرس "+idx),xp:40+(idx%3)*15,items:data.items.slice(0,4),quiz:data.quiz};
+    lessonCache[key]=l;
+    saveLessonCache();
+    return l;
+  }catch(e){
+    const l=buildLesson(level,idx);
+    l.offline=true;
+    l.err=String(e&&e.message||"").slice(0,80);
+    return l;
+  }
 }
+
+async function renderLesson(){
+  const token=++lessonToken;
+  const c=document.getElementById("lessonsContainer");
+  document.getElementById("lessonPagerLabel").textContent="الدرس "+lessonIndex;
+  c.innerHTML="";
+  c.appendChild(el("div","card muted","⏳ جاري إنشاء الدرس بالذكاء الاصطناعي..."));
+  const l=await getLesson(currentLevel,lessonIndex);
+  if(token!==lessonToken)return;
+  document.getElementById("lessonPagerLabel").textContent=l.title;
+  const done=state.completedKeys.includes(l.key);
+  c.innerHTML="";
+
+  const box=el("div","lesson");
+  const head=el("div","row");
+  head.appendChild(el("div","lesson-number",String(l.idx)));
+  const info=el("div");
+  info.style.flex="1";
+  info.appendChild(el("h3","",l.title));
+  info.appendChild(el("div","lesson-meta","+"+l.xp+" XP"+(l.offline?" • درس تجريبي (تعذر الاتصال بالذكاء الاصطناعي)":" • مولّد بالذكاء الاصطناعي")));
+  head.appendChild(info);
+  box.appendChild(head);
+
+  l.items.forEach(it=>{
+    const row=el("div","word-row");
+    const w=el("strong","",it.en);
+    row.appendChild(w);
+    row.appendChild(document.createTextNode(" — "+it.ar));
+    row.appendChild(document.createElement("br"));
+    row.appendChild(el("span","",it.ex));
+    row.appendChild(document.createElement("br"));
+    row.appendChild(el("span","muted","الترجمة: "+(it.exAr||"")));
+    row.appendChild(document.createElement("br"));
+    const b1=el("button","speak-btn","🔊 كلمة");b1.type="button";b1.onclick=()=>speakText(it.en);
+    const b2=el("button","speak-btn","🔊 جملة");b2.type="button";b2.onclick=()=>speakText(it.ex);
+    row.appendChild(b1);row.appendChild(b2);
+    box.appendChild(row);
+  });
+
+  const quiz=el("div","quiz-box");
+  quiz.appendChild(el("strong","",l.quiz.q));
+  const opts=l.quiz.options.slice().sort(()=>Math.random()-0.5);
+  opts.forEach(o=>{
+    const b=el("button","quiz-opt",o);
+    b.type="button";
+    b.onclick=()=>{
+      if(o!==l.quiz.answer){showToast("حاول مرة أخرى");return;}
+      if(!state.completedKeys.includes(l.key)){
+        state.completedKeys.push(l.key);
+        state.xp+=l.xp;
+        saveState();updateUI();
+        showToast("+"+l.xp+" XP");
+      }else{showToast("إجابة صحيحة ✓");}
+      renderLesson();
+    };
+    quiz.appendChild(b);
+  });
+  quiz.appendChild(el("div","muted",done?"✓ مكتمل":""));
+  box.appendChild(quiz);
+  c.appendChild(box);
+}
+
 function renderDailyLesson(){
   const dayNum=(new Date().getDate()%50)+1;
-  const l=buildLesson("beginner",dayNum);
-  document.getElementById("dailyLessonHome").innerHTML=`<div class="lesson"><strong>${l.title} (متجدد)</strong><div class="muted">${l.items[0].en} — ${l.items[0].ar}</div><button type="button" class="lesson-btn" onclick="currentLevel='beginner';lessonIndex=${dayNum};openScreen('lessonsScreen')">افتح الدرس</button></div>`;
+  const box=document.getElementById("dailyLessonHome");
+  box.innerHTML="";
+  const d=el("div","lesson");
+  d.appendChild(el("strong","","الدرس "+dayNum+" (مبتدئ)"));
+  const b=el("button","lesson-btn","افتح الدرس");
+  b.type="button";
+  b.onclick=()=>{
+    currentLevel="beginner";
+    lessonIndex=dayNum;
+    document.querySelectorAll(".level-tab").forEach(t=>t.classList.toggle("active",t.dataset.level==="beginner"));
+    openScreen("lessonsScreen");
+  };
+  d.appendChild(b);
+  box.appendChild(d);
 }
 
 function speakText(txt){if(!("speechSynthesis"in window)){showToast("المتصفح لا يدعم النطق");return;}try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";window.speechSynthesis.speak(u);}catch(_){showToast("تعذر النطق");}}
 
+/* ================= CHALLENGE ================= */
 function startChallenge(){resetChallengeWords();document.getElementById("challengeModal").classList.add("show");}
 function resetChallengeWords(){selectedChallenge=[];const bank=document.getElementById("wordBank");bank.innerHTML="";["English","want","I","learn","to"].forEach(w=>{const b=document.createElement("button");b.type="button";b.className="word-chip";b.textContent=w;b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");selectedChallenge.push(w);document.getElementById("selectedWords").textContent=selectedChallenge.join(" ");};bank.appendChild(b);});document.getElementById("selectedWords").textContent="";}
 function checkChallenge(){if(selectedChallenge.join(" ")!==challengeTarget.join(" ")){showToast("الترتيب غير صحيح");return;}const td=new Date().toISOString().slice(0,10);if(state.lastChallengeDay!==td){state.streak++;state.lastChallengeDay=td;state.xp+=25;saveState();updateUI();showToast("+25 XP");}closeModal("challengeModal");}
 
+/* ================= CHAT (AI) ================= */
 function translateUserInput(msg){
   const clean=msg.replace(/[?.!،]/g,"").trim();
   const low=clean.toLowerCase();
   const hit=phraseDictionary.find(p=>clean.includes(p.ar)||low.includes(p.en.toLowerCase().replace(/\./g,"")));
-  if(hit)return `EN: ${hit.en}`;
-  if(/[أ-ي]/.test(clean))return "EN: (ترجمة تلقائية عبر Gemini)";
-  return "AR: (ترجمة تلقائية عبر Gemini)";
+  return hit?("EN: "+hit.en):"";
 }
-
 function buildTopicReply(topic,msg){
   const meta=topicsData[topic]||topicsData.doctor;
   const low=msg.toLowerCase();
   if(msg.includes("شكر")||low.includes("thank"))return `✅ ${meta.role}: على الرحب والسعة!\n${meta.enRole}: You are very welcome!`;
-  if(topic==="shopping"&&(msg.includes("مقاس")||low.includes("size")))return "✅ البائع: متوفر لدينا S و M و L و XL.\nClerk: We have sizes S, M, L, and XL.";
-  if(topic==="shopping"&&(msg.includes("شتاء")||msg.includes("ملابس")))return "✅ البائع: لدينا معاطف شتوية دافئة. أي لون تفضل؟\nClerk: We have warm winter coats. What color do you prefer?";
-  if(topic==="doctor"&&(msg.includes("صداع")||low.includes("headache")))return "✅ الطبيب: هل الصداع مستمر أم يأتي على فترات؟\nDoctor: Is the headache constant or intermittent?";
-  return `✅ ${meta.role}: فهمت سؤالك، كيف يمكنني مساعدتك أكثر؟\n${meta.enRole}: I understand. How else can I help you?`;
+  return `⚠️ ${meta.role}: (رد تجريبي) كيف يمكنني مساعدتك أكثر؟\n${meta.enRole}: How else can I help you?`;
 }
-
 function selectChatTopic(topic,silent){
   currentTopic=topicsData[topic]?topic:"doctor";
   document.querySelectorAll("[data-topic]").forEach(b=>b.classList.toggle("active-topic",b.dataset.topic===currentTopic));
@@ -631,17 +706,20 @@ function renderChatThread(){
     }
     box.appendChild(d);
   });
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 }
 async function sendMessage(){
+  if(sending)return;
   const inp=document.getElementById("messageInput");
   const msg=inp.value.trim();
   if(!msg)return;
-
-  const thread=topicThreads[currentTopic];
+  sending=true;
+  const topic=currentTopic;
+  const thread=topicThreads[topic];
+  const history=thread.slice(-6).map(m=>({role:m.role,text:m.en||m.text}));
   const userMsg={role:"user",text:msg,sub:"جارٍ الترجمة..."};
-  thread.push(userMsg);
   const loadingMsg={role:"bot",text:"⏳ جاري التفكير والترجمة..."};
-  thread.push(loadingMsg);
+  thread.push(userMsg,loadingMsg);
   inp.value="";
   renderChatThread();
 
@@ -649,38 +727,33 @@ async function sendMessage(){
     const res=await fetch("/api/chat",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        message:msg,
-        topic:currentTopic,
-        history:thread.filter(m=>m!==loadingMsg).slice(-6)
-      })
+      body:JSON.stringify({message:msg,topic,history})
     });
-    const data=await res.json();
-    if(!res.ok)throw new Error(data.error||"API error");
-
-    userMsg.sub=data.userTranslation?("EN: "+data.userTranslation):translateUserInput(msg);
-    if(data.replyEn||data.replyAr){
-      loadingMsg.text=`✅ ${data.replyAr||""}\n${data.replyEn||""}`.trim();
-    }else{
-      loadingMsg.text=data.reply||buildTopicReply(currentTopic,msg);
-    }
-  }catch(_){
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!(data.replyEn||data.replyAr))throw new Error(data.error||"API error");
+    userMsg.sub=data.userTranslation?("EN: "+data.userTranslation):"";
+    loadingMsg.text=("✅ "+(data.replyAr||"")+"\n"+(data.replyEn||"")).trim();
+    loadingMsg.en=data.replyEn||"";
+  }catch(e){
     userMsg.sub=translateUserInput(msg);
-    loadingMsg.text=buildTopicReply(currentTopic,msg);
+    loadingMsg.text=buildTopicReply(topic,msg);
+    showToast("الذكاء الاصطناعي غير متاح: "+String(e&&e.message||"").slice(0,90));
   }
-  renderChatThread();
+  sending=false;
+  if(currentTopic===topic)renderChatThread();
 }
 
+/* ================= PI PAYMENTS ================= */
 function onIncompletePaymentFound(p){if(p&&p.identifier)fetch("/api/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:p.identifier,txid:p.transaction&&p.transaction.txid})}).catch(()=>{});}
 function buyProduct(key,title,price){if(!window.Pi||!piReady){showToast("الدفع داخل Pi Browser فقط");return;}if(!currentUser){showToast("سجّل دخولك عبر Pi أولاً");return;}window.Pi.createPayment({amount:price,memo:"RadyLingua Test - "+title,metadata:{item:key}},{onReadyForServerApproval:paymentId=>fetch("/api/approve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId})}).then(r=>{if(!r.ok)throw 0;showToast("تمت الموافقة");}).catch(()=>showToast("فشل /api/approve")),onReadyForServerCompletion:(paymentId,txid)=>fetch("/api/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId,txid})}).then(r=>{if(!r.ok)throw 0;if(!state.unlocked.includes(key)){state.unlocked.push(key);saveState();updateUI();}showToast("تم فتح "+title);}).catch(()=>showToast("فشل /api/complete")),onCancel:()=>showToast("تم إلغاء الدفع"),onError:()=>showToast("فشل الدفع")});}
 
+/* ================= SHARE / UI ================= */
 function openShareModal(){document.getElementById("shareModal").classList.add("show");}
 function closeModal(id){document.getElementById(id).classList.remove("show");}
 function shareTo(p){const u=encodeURIComponent(location.href),t=encodeURIComponent("تعلم الإنجليزية مع RadyLingua!");if(p==="whatsapp")open(`https://api.whatsapp.com/send?text=${t}%20${u}`,"_blank");else if(p==="telegram")open(`https://t.me/share/url?url=${u}&text=${t}`,"_blank");else if(p==="facebook")open(`https://www.facebook.com/sharer/sharer.php?u=${u}`,"_blank");else if(p==="x")open(`https://twitter.com/intent/tweet?text=${t}&url=${u}`,"_blank");else navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>showToast("تم نسخ الرابط"));closeModal("shareModal");}
 
 function updateUI(){document.getElementById("xpValue").textContent=state.xp;document.getElementById("achievementXP").textContent=state.xp;document.getElementById("daysValue").textContent=state.streak;document.getElementById("achievementDays").textContent=state.streak;document.getElementById("streakText").textContent=state.streak+" أيام متتالية";document.getElementById("lessonCount").textContent=state.completedKeys.length;document.getElementById("completedLessons").textContent=state.completedKeys.length;const lvl=Math.max(1,Math.floor(state.xp/200)+1);document.getElementById("levelValue").textContent=lvl;document.getElementById("levelProgress").style.width=Math.max(10,((state.xp%200)/200)*100)+"%";["guide","course","speaking"].forEach(k=>{const b=document.getElementById("badge_"+k);if(b)b.style.display=state.unlocked.includes(k)?"inline-block":"none";});document.getElementById("unlockedList").textContent=state.unlocked.length?state.unlocked.join("، "):"لا يوجد محتوى مفتوح بعد.";renderDailyLesson();}
-function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),2600);}
-function esc(s){return String(s).replace(/'/g,"&#39;").replace(/"/g,"&quot;");}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),3500);}
 </script>
 </body>
 </html>
