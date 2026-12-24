@@ -1,20 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>RadyLingua - رضي لينجوا</title>
-
-<!-- Pi Network SDK -->
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-
 <style>
-
 :root{
     --primary:#2563eb;
     --primary2:#4f46e5;
@@ -29,2267 +20,807 @@
     --border:#e5e7eb;
     --dark:#111827;
 }
-
-*{
-    box-sizing:border-box;
-    -webkit-tap-highlight-color:transparent;
-}
-
-html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    min-height:100%;
-    font-family:Arial,"Noto Sans Arabic",sans-serif;
-    background:var(--bg);
-    color:var(--text);
-}
-
-body{
-    overflow-x:hidden;
-}
-
-button{
-    font-family:inherit;
-    cursor:pointer;
-}
-
-button:disabled{
-    opacity:.65;
-    cursor:not-allowed;
-}
-
-#app{
-    min-height:100vh;
-}
-
-.screen{
-    display:none;
-    min-height:100vh;
-    padding-bottom:90px;
-}
-
-.screen.active{
-    display:block;
-}
-
-
-/* ================= WELCOME ================= */
-
-.welcome{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    padding:25px;
-    text-align:center;
-
-    background:
-        radial-gradient(circle at top,#dbeafe,transparent 45%),
-        linear-gradient(180deg,#ffffff,#eef4ff);
-}
-
-.logo{
-    width:105px;
-    height:105px;
-    border-radius:30px;
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    color:white;
-    font-size:52px;
-
-    box-shadow:0 15px 35px rgba(37,99,235,.25);
-
-    margin-bottom:20px;
-}
-
-.welcome h1{
-    font-size:34px;
-    margin:8px 0;
-}
-
-.welcome p{
-    color:var(--muted);
-    line-height:1.8;
-    max-width:350px;
-    margin-bottom:15px;
-}
-
-.lang-toggle-box {
-    display: flex;
-    gap: 12px;
-    width: 100%;
-    max-width: 350px;
-    margin-bottom: 20px;
-}
-
-.lang-btn-option {
-    flex: 1;
-    padding: 12px;
-    border-radius: 14px;
-    border: 2px solid transparent;
-    font-size: 16px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-}
-
-.lang-btn-option.ar {
-    background: #dcfce7;
-    color: #15803d;
-    border-color: #86efac;
-}
-
-.lang-btn-option.en {
-    background: #dbeafe;
-    color: #1d4ed8;
-    border-color: #93c5fd;
-}
-
-.auth-box {
-    width: 100%;
-    max-width: 350px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.auth-btn-item {
-    width: 100%;
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: white;
-    font-size: 15px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    color: var(--text);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-.auth-btn-item.pi {
-    background: linear-gradient(135deg, #7c3aed, #4f46e5);
-    color: white;
-    border: none;
-    box-shadow: 0 6px 18px rgba(124,58,237,0.3);
-}
-
-.primary-btn{
-    border:0;
-    color:white;
-
-    background:
-        linear-gradient(135deg,var(--primary),var(--primary2));
-
-    padding:15px 28px;
-    border-radius:14px;
-
-    font-size:17px;
-    font-weight:bold;
-
-    width:100%;
-    max-width:350px;
-
-    margin-top:10px;
-
-    box-shadow:0 8px 20px rgba(37,99,235,.2);
-}
-
-.secondary-btn{
-    border:1px solid var(--border);
-    background:white;
-    color:var(--text);
-
-    padding:9px 15px;
-
-    border-radius:13px;
-    font-size:14px;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-}
-
-
-/* ================= HEADER ================= */
-
-.topbar{
-    background:white;
-
-    padding:14px 16px;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    border-bottom:1px solid var(--border);
-
-    position:sticky;
-    top:0;
-
-    z-index:20;
-}
-
-.profile{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.avatar{
-    width:42px;
-    height:42px;
-
-    border-radius:50%;
-
-    background:
-        linear-gradient(135deg,#2563eb,#7c3aed);
-
-    color:white;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    font-size:20px;
-}
-
-.pi-balance{
-    background:#fff7c2;
-
-    padding:8px 12px;
-
-    border-radius:14px;
-
-    font-weight:bold;
-    font-size:14px;
-}
-
-
-/* ================= CONTENT ================= */
-
-.content{
-    width:100%;
-    max-width:700px;
-
-    margin:auto;
-
-    padding:16px;
-}
-
-.greeting{
-    margin:5px 0 15px;
-}
-
-.greeting h2{
-    margin:0 0 5px;
-}
-
-.muted{
-    color:var(--muted);
-}
-
-
-/* ================= CARDS ================= */
-
-.card{
-    background:var(--card);
-
-    border-radius:20px;
-
-    padding:18px;
-
-    margin:14px 0;
-
-    box-shadow:0 5px 20px rgba(15,23,42,.06);
-
-    border:1px solid #edf0f5;
-}
-
-.gradient-card{
-    color:white;
-
-    border:0;
-
-    background:
-        linear-gradient(135deg,#f97316,#ef4444);
-}
-
-.purple-card{
-    color:white;
-
-    border:0;
-
-    background:
-        linear-gradient(135deg,#9333ea,#ec4899);
-}
-
-.card-title{
-    font-size:20px;
-    font-weight:bold;
-    margin-bottom:10px;
-}
-
-.row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
-}
-
-.stat{
-    background:white;
-
-    border-radius:16px;
-
-    padding:14px 8px;
-
-    text-align:center;
-
-    border:1px solid var(--border);
-}
-
-.stat strong{
-    display:block;
-    font-size:20px;
-}
-
-.stat span{
-    color:var(--muted);
-    font-size:13px;
-}
-
-.progress{
-    height:10px;
-
-    background:#e5e7eb;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    margin:12px 0;
-}
-
-.progress-fill{
-    height:100%;
-
-    background:
-        linear-gradient(90deg,#2563eb,#7c3aed);
-
-    border-radius:20px;
-
-    transition:width .5s ease;
-}
-
-.action-grid{
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:12px;
-}
-
-.action{
-    min-height:100px;
-
-    border:0;
-
-    border-radius:18px;
-
-    padding:15px;
-
-    font-size:16px;
-
-    font-weight:bold;
-}
-
-.action.blue{
-    background:#dbeafe;
-    color:#1d4ed8;
-}
-
-.action.green{
-    background:#dcfce7;
-    color:#15803d;
-}
-
-.action.orange{
-    background:#ffedd5;
-    color:#c2410c;
-}
-
-.action.purple{
-    background:#f3e8ff;
-    color:#7e22ce;
-}
-
-
-/* ================= LESSONS ================= */
-
-.lesson{
-    background:white;
-
-    border:1px solid var(--border);
-
-    border-radius:18px;
-
-    padding:17px;
-
-    margin:12px 0;
-}
-
-.lesson-number{
-    width:45px;
-    height:45px;
-
-    border-radius:50%;
-
-    background:#3b82f6;
-
-    color:white;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    font-weight:bold;
-
-    font-size:18px;
-
-    flex-shrink:0;
-}
-
-.lesson h3{
-    margin:0;
-}
-
-.lesson-meta{
-    color:var(--muted);
-
-    font-size:14px;
-
-    margin-top:6px;
-}
-
-.lesson-btn{
-    border:0;
-
-    background:#111827;
-
-    color:white;
-
-    padding:11px 17px;
-
-    border-radius:11px;
-
-    margin-top:12px;
-    width: 100%;
-    font-weight: bold;
-}
-
-.lesson-btn.completed{
-    background:#16a34a;
-}
-
-.speak-btn{
-    border:1px solid #bfdbfe;
-
-    background:#eff6ff;
-
-    color:#2563eb;
-
-    padding:9px 13px;
-
-    border-radius:10px;
-}
-
-
-/* ================= DAILY CONTENT ================= */
-
-.daily-word{
-    background:#eff6ff;
-
-    border-radius:18px;
-
-    padding:18px;
-
-    text-align:center;
-
-    margin-top:12px;
-}
-
-.daily-word .english{
-    font-size:30px;
-    font-weight:bold;
-
-    color:#2563eb;
-}
-
-.daily-word .arabic{
-    margin-top:8px;
-
-    font-size:18px;
-
-    color:var(--muted);
-}
-
-.example-box{
-    background:#f9fafb;
-
-    border:1px solid var(--border);
-
-    border-radius:15px;
-
-    padding:15px;
-
-    margin-top:12px;
-
-    line-height:1.7;
-}
-
-
-/* ================= CHALLENGE ================= */
-
-.challenge{
-    background:
-        linear-gradient(135deg,#7c3aed,#ec4899);
-
-    color:white;
-
-    border-radius:22px;
-
-    padding:20px;
-}
-
-.challenge button{
-    background:white;
-
-    color:#7c3aed;
-
-    border:0;
-
-    border-radius:12px;
-
-    padding:12px 20px;
-
-    font-weight:bold;
-}
-
-
-/* ================= CHAT ================= */
-
-.chat-box{
-    display:flex;
-
-    flex-direction:column;
-
-    gap:12px;
-
-    padding-bottom:80px;
-}
-
-.message{
-    max-width:85%;
-
-    padding:13px 15px;
-
-    border-radius:17px;
-
-    line-height:1.6;
-
-    white-space:pre-wrap;
-}
-
-.bot{
-    background:white;
-
-    border:1px solid var(--border);
-
-    align-self:flex-start;
-}
-
-.user{
-    background:#2563eb;
-
-    color:white;
-
-    align-self:flex-end;
-}
-
-.chat-input{
-    position:fixed;
-
-    bottom:70px;
-
-    left:0;
-    right:0;
-
-    background:white;
-
-    border-top:1px solid var(--border);
-
-    padding:10px;
-
-    display:none;
-
-    z-index:30;
-}
-
-.chat-input.active{
-    display:flex;
-
-    gap:8px;
-}
-
-.chat-input input{
-    flex:1;
-
-    border:1px solid var(--border);
-
-    border-radius:13px;
-
-    padding:12px;
-
-    font-size:16px;
-
-    outline:none;
-}
-
-.chat-input button{
-    width:50px;
-
-    border:0;
-
-    border-radius:13px;
-
-    background:#2563eb;
-
-    color:white;
-}
-
-
-/* ================= STORE ================= */
-
-.product{
-    background:white;
-
-    border-radius:20px;
-
-    padding:18px;
-
-    margin:14px 0;
-
-    border:1px solid var(--border);
-}
-
-.product-icon{
-    width:65px;
-    height:65px;
-
-    border-radius:16px;
-
-    background:#eef2ff;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:30px;
-
-    flex-shrink:0;
-}
-
-.pi-price{
-    font-size:25px;
-
-    font-weight:bold;
-
-    color:#b8860b;
-}
-
-.buy-btn{
-    background:#111827;
-
-    color:white;
-
-    border:0;
-
-    padding:12px 18px;
-
-    border-radius:12px;
-
-    font-weight:bold;
-}
-
-
-/* ================= SETTINGS ================= */
-
-.setting{
-    background:white;
-
-    padding:17px;
-
-    border-radius:16px;
-
-    border:1px solid var(--border);
-
-    margin:10px 0;
-}
-
-.setting button{
-    border:0;
-
-    background:#eff6ff;
-
-    color:#2563eb;
-
-    padding:9px 15px;
-
-    border-radius:10px;
-}
-
-
-/* ================= BOTTOM NAV ================= */
-
-.bottom-nav{
-    position:fixed;
-
-    bottom:0;
-
-    left:0;
-    right:0;
-
-    height:72px;
-
-    background:white;
-
-    border-top:1px solid var(--border);
-
-    display:none;
-
-    grid-template-columns:repeat(6,1fr);
-
-    z-index:50;
-
-    padding-bottom:env(safe-area-inset-bottom);
-}
-
-.bottom-nav.active{
-    display:grid;
-}
-
-.nav-btn{
-    border:0;
-
-    background:white;
-
-    color:#6b7280;
-
-    font-size:10px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-    gap:4px;
-
-    padding:0;
-}
-
-.nav-btn .icon{
-    font-size:20px;
-}
-
-.nav-btn.active{
-    color:#2563eb;
-
-    font-weight:bold;
-}
-
-
-/* ================= TOAST ================= */
-
-.toast{
-    position:fixed;
-
-    top:20px;
-
-    left:50%;
-
-    transform:
-        translateX(-50%)
-        translateY(-120px);
-
-    background:#111827;
-
-    color:white;
-
-    padding:13px 18px;
-
-    border-radius:13px;
-
-    z-index:200;
-
-    transition:.3s;
-
-    max-width:90%;
-
-    text-align:center;
-}
-
-.toast.show{
-    transform:
-        translateX(-50%)
-        translateY(0);
-}
-
-
-/* ================= MODAL ================= */
-
-.modal{
-    position:fixed;
-
-    inset:0;
-
-    background:rgba(0,0,0,.5);
-
-    display:none;
-
-    align-items:center;
-
-    justify-content:center;
-
-    z-index:100;
-}
-
-.modal.show{
-    display:flex;
-}
-
-.modal-box{
-    background:white;
-
-    width:90%;
-
-    max-width:420px;
-
-    border-radius:24px;
-
-    padding:22px;
-
-    text-align:center;
-
-    max-height:85vh;
-
-    overflow:auto;
-}
-
-.close{
-    float:left;
-
-    border:0;
-
-    background:#f3f4f6;
-
-    border-radius:50%;
-
-    width:35px;
-    height:35px;
-}
-
-/* SHARE GRID STYLES */
-.share-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin:20px 0 10px;
-}
-
-.share-btn-item{
-    padding:14px;
-    border-radius:14px;
-    border:none;
-    color:white;
-    font-weight:bold;
-    font-size:15px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
-
-.share-btn-item.whatsapp{ background:#25D366; }
-.share-btn-item.telegram{ background:#0088cc; }
-.share-btn-item.facebook{ background:#1877F2; }
-.share-btn-item.x{ background:#000000; }
-.share-btn-item.copy{ background:#6c757d; grid-column:span 2; }
-
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;width:100%;min-height:100%;font-family:Arial,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+button,input{font-family:inherit;}
+button{cursor:pointer;}
+button:disabled{opacity:.65;cursor:not-allowed;}
+#app{min-height:100vh;}
+.screen{display:none;min-height:100vh;padding-bottom:92px;}
+.screen.active{display:block;}
+
+/* WELCOME */
+.welcome{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;text-align:center;background:radial-gradient(circle at top,#dbeafe,transparent 45%),linear-gradient(180deg,#ffffff,#eef4ff);}
+.logo{width:105px;height:105px;border-radius:30px;background:linear-gradient(135deg,#2563eb,#4f46e5);display:flex;justify-content:center;align-items:center;color:white;font-size:52px;box-shadow:0 15px 35px rgba(37,99,235,.25);margin-bottom:20px;}
+.welcome h1{font-size:34px;margin:8px 0;}
+.welcome p{color:var(--muted);line-height:1.8;max-width:350px;margin-bottom:15px;}
+.lang-toggle-box{display:flex;gap:12px;width:100%;max-width:350px;margin-bottom:20px;}
+.lang-btn-option{flex:1;padding:12px;border-radius:14px;border:2px solid transparent;font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px;}
+.lang-btn-option.ar{background:#dcfce7;color:#15803d;border-color:#86efac;}
+.lang-btn-option.en{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd;}
+.lang-btn-option.selected{outline:3px solid var(--primary);}
+.auth-box{width:100%;max-width:350px;display:flex;flex-direction:column;gap:12px;}
+.auth-btn-item{width:100%;padding:14px;border-radius:14px;border:1px solid var(--border);background:white;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+.auth-btn-item.pi{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:white;border:none;box-shadow:0 6px 18px rgba(124,58,237,0.3);}
+.primary-btn{border:0;color:white;background:linear-gradient(135deg,var(--primary),var(--primary2));padding:15px 28px;border-radius:14px;font-size:17px;font-weight:bold;width:100%;max-width:350px;margin-top:10px;box-shadow:0 8px 20px rgba(37,99,235,.2);}
+.secondary-btn{border:1px solid var(--border);background:white;color:var(--text);padding:9px 15px;border-radius:13px;font-size:14px;display:inline-flex;align-items:center;gap:6px;}
+
+/* HEADER & CONTENT */
+.topbar{background:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
+.profile{display:flex;align-items:center;gap:10px;}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;display:flex;justify-content:center;align-items:center;font-size:20px;}
+.content{width:100%;max-width:700px;margin:auto;padding:16px;}
+.greeting{margin:5px 0 15px;}
+.greeting h2{margin:0 0 5px;}
+.muted{color:var(--muted);}
+
+/* CARDS */
+.card{background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 20px rgba(15,23,42,.06);border:1px solid #edf0f5;}
+.gradient-card{color:white;border:0;background:linear-gradient(135deg,#f97316,#ef4444);}
+.purple-card{color:white;border:0;background:linear-gradient(135deg,#9333ea,#ec4899);}
+.card-title{font-size:20px;font-weight:bold;margin-bottom:10px;}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.stat{background:white;border-radius:16px;padding:14px 8px;text-align:center;border:1px solid var(--border);}
+.stat strong{display:block;font-size:20px;}
+.stat span{color:var(--muted);font-size:13px;}
+.progress{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:12px 0;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);border-radius:20px;transition:width .5s ease;}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.action{min-height:100px;border:0;border-radius:18px;padding:15px;font-size:16px;font-weight:bold;}
+.action.blue{background:#dbeafe;color:#1d4ed8;}
+.action.green{background:#dcfce7;color:#15803d;}
+.action.orange{background:#ffedd5;color:#c2410c;}
+.action.purple{background:#f3e8ff;color:#7e22ce;}
+
+/* LESSONS */
+.lesson{background:white;border:1px solid var(--border);border-radius:18px;padding:17px;margin:12px 0;}
+.lesson-number{width:45px;height:45px;border-radius:50%;background:#3b82f6;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex-shrink:0;}
+.lesson h3{margin:0;}
+.lesson-meta{color:var(--muted);font-size:14px;margin-top:6px;}
+.lesson-btn{border:0;background:#111827;color:white;padding:11px 17px;border-radius:11px;margin-top:12px;width:100%;font-weight:bold;}
+.lesson-btn.completed{background:#16a34a;}
+.speak-btn{border:1px solid #bfdbfe;background:#eff6ff;color:#2563eb;padding:7px 12px;border-radius:10px;margin-top:6px;}
+.word-row{padding:8px 0;border-bottom:1px dashed #e5e7eb;}
+.quiz-box{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:12px;}
+.quiz-opt{display:block;width:100%;text-align:start;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:white;}
+
+/* DAILY */
+.daily-word{background:#eff6ff;border-radius:18px;padding:18px;text-align:center;margin-top:12px;}
+.daily-word .english{font-size:30px;font-weight:bold;color:#2563eb;}
+.daily-word .arabic{margin-top:8px;font-size:18px;color:var(--muted);}
+.example-box{background:#f9fafb;border:1px solid var(--border);border-radius:15px;padding:15px;margin-top:12px;line-height:1.7;}
+.challenge{background:linear-gradient(135deg,#7c3aed,#ec4899);color:white;border-radius:22px;padding:20px;margin:14px 0;}
+.challenge button{background:white;color:#7c3aed;border:0;border-radius:12px;padding:12px 20px;font-weight:bold;}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;}
+.word-chip{padding:8px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;font-weight:bold;}
+.word-chip.used{opacity:.4;}
+
+/* CHAT */
+.chat-box{display:flex;flex-direction:column;gap:12px;padding-bottom:90px;}
+.message{max-width:85%;padding:13px 15px;border-radius:17px;line-height:1.6;white-space:pre-wrap;}
+.bot{background:white;border:1px solid var(--border);align-self:flex-start;}
+.user{background:#2563eb;color:white;align-self:flex-end;}
+.chat-input{position:fixed;bottom:72px;left:0;right:0;background:white;border-top:1px solid var(--border);padding:10px;display:none;z-index:30;}
+.chat-input.active{display:flex;gap:8px;}
+.chat-input input{flex:1;border:1px solid var(--border);border-radius:13px;padding:12px;font-size:16px;outline:none;}
+.chat-input button{width:50px;border:0;border-radius:13px;background:#2563eb;color:white;}
+
+/* STORE & SETTINGS */
+.product{background:white;border-radius:20px;padding:18px;margin:14px 0;border:1px solid var(--border);}
+.product-icon{width:65px;height:65px;border-radius:16px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;}
+.pi-price{font-size:25px;font-weight:bold;color:#b8860b;}
+.buy-btn{background:#111827;color:white;border:0;padding:12px 18px;border-radius:12px;font-weight:bold;}
+.unlocked-badge{display:inline-block;margin-top:8px;background:#dcfce7;color:#15803d;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:bold;}
+.setting{background:white;padding:17px;border-radius:16px;border:1px solid var(--border);margin:10px 0;}
+.setting button{border:0;background:#eff6ff;color:#2563eb;padding:9px 15px;border-radius:10px;}
+
+/* NAV, TOAST, MODAL */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:white;border-top:1px solid var(--border);display:none;grid-template-columns:repeat(6,1fr);z-index:50;padding-bottom:env(safe-area-inset-bottom);}
+.bottom-nav.active{display:grid;}
+.nav-btn{border:0;background:white;color:#6b7280;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;}
+.nav-btn .icon{font-size:20px;}
+.nav-btn.active{color:#2563eb;font-weight:bold;}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-140px);background:#111827;color:white;padding:13px 18px;border-radius:13px;z-index:200;transition:.3s;max-width:90%;text-align:center;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:100;}
+.modal.show{display:flex;}
+.modal-box{background:white;width:90%;max-width:440px;border-radius:24px;padding:22px;text-align:center;max-height:85vh;overflow:auto;position:relative;}
+.close{position:absolute;top:14px;inset-inline-start:14px;border:0;background:#f3f4f6;border-radius:50%;width:35px;height:35px;}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 10px;}
+.share-btn-item{padding:14px;border-radius:14px;border:none;color:white;font-weight:bold;font-size:15px;}
+.share-btn-item.whatsapp{background:#25D366;}
+.share-btn-item.telegram{background:#0088cc;}
+.share-btn-item.facebook{background:#1877F2;}
+.share-btn-item.x{background:#000000;}
+.share-btn-item.copy{background:#6c757d;grid-column:span 2;}
 </style>
-
 </head>
-
-
 <body>
-
 <div id="app">
 
-
-<!-- ================= WELCOME SCREEN ================= -->
-
+<!-- WELCOME -->
 <section id="welcomeScreen" class="screen active">
-
     <div class="welcome">
-
-        <div class="logo">
-            📖
-        </div>
-
-        <h1>
-            RadyLingua
-        </h1>
-
-        <p>
-            رضي لينجوا<br>
-            تعلم الإنجليزية بطريقة ذكية، بسيطة وممتعة.
-        </p>
-
+        <div class="logo">📖</div>
+        <h1>RadyLingua</h1>
+        <p id="welcomeSubtitle">رضي لينجوا<br>تعلم الإنجليزية بطريقة ذكية، بسيطة وممتعة.</p>
         <div class="lang-toggle-box">
-            <button class="lang-btn-option ar" onclick="selectLanguage('ar')">
-                🇸🇩 العربية
-            </button>
-            <button class="lang-btn-option en" onclick="selectLanguage('en')">
-                🇺🇸 English
-            </button>
+            <button type="button" id="langArBtn" class="lang-btn-option ar selected" onclick="selectLanguage('ar')">🇸🇩 العربية</button>
+            <button type="button" id="langEnBtn" class="lang-btn-option en" onclick="selectLanguage('en')">🇺🇸 English</button>
         </div>
-
         <div class="auth-box">
-            <button class="auth-btn-item pi" onclick="loginWithPi()">
-                ⚡ Sign-in with Pi Network
-            </button>
-            <button class="auth-btn-item" onclick="guestLogin('Google')">
-                🌐 الدخول باستخدام Google
-            </button>
-            <button class="auth-btn-item" onclick="guestLogin('Apple')">
-                🍎 الدخول باستخدام Apple
-            </button>
+            <button type="button" class="auth-btn-item pi" onclick="loginWithPi()">⚡ Sign-in with Pi Network</button>
+            <button type="button" class="auth-btn-item" onclick="guestComingSoon('Google')">🌐 Google — قريباً</button>
+            <button type="button" class="auth-btn-item" onclick="guestComingSoon('Apple')">🍎 Apple — قريباً</button>
+            <button type="button" class="primary-btn" onclick="startApp('Guest')">متابعة كضيف / Continue as Guest</button>
         </div>
-
     </div>
-
 </section>
 
-
-<!-- ================= MAIN APPLICATION ================= -->
-
+<!-- MAIN APP -->
 <div id="mainApp" style="display:none;">
 
-
-<!-- ================= HOME ================= -->
-
+<!-- HOME -->
 <section id="homeScreen" class="screen">
-
-<header class="topbar">
-
-    <div class="profile">
-
-        <div class="avatar">
-            📖
-        </div>
-
-        <div>
-
-            <strong>
-                RadyLingua
-            </strong>
-
-            <div class="muted" id="welcomeUser">
-                أهلاً بك 👋
+    <header class="topbar">
+        <div class="profile">
+            <div class="avatar">📖</div>
+            <div>
+                <strong>RadyLingua</strong>
+                <div class="muted" id="welcomeUser">أهلاً بك 👋</div>
             </div>
-
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="secondary-btn" style="background:#e0f2fe;color:#0369a1;border:none;font-weight:bold;" onclick="reloadApp()">🔄 تحديث</button>
+            <button type="button" class="secondary-btn" style="background:#f3e8ff;color:#7e22ce;border:none;font-weight:bold;" onclick="openShareModal()">📢 مشاركة</button>
+        </div>
+    </header>
+    <main class="content">
+        <div class="greeting">
+            <h2 id="homeGreeting">مرحباً بك في رضي لينجوا 👋</h2>
+            <div class="muted" id="homeSub">واصل رحلة تعلم الإنجليزية</div>
         </div>
 
-    </div>
-
-    <div style="display:flex; align-items:center; gap:6px;">
-        <button class="secondary-btn" style="background:#e0f2fe; color:#0369a1; border:none; font-weight:bold;" onclick="reloadApp()">
-            🔄 تحديث
-        </button>
-        <button class="secondary-btn" style="background:#f3e8ff; color:#7e22ce; border:none; font-weight:bold;" onclick="openShareModal()">
-            📢 مشاركة
-        </button>
-    </div>
-
-</header>
-
-
-<main class="content">
-
-
-<div class="greeting">
-
-    <h2>
-        مرحباً بك في رضي لينجوا 👋
-    </h2>
-
-    <div class="muted">
-        واصل رحلة تعلم الإنجليزية
-    </div>
-
-</div>
-
-
-<!-- PROGRESS -->
-
-<div class="card gradient-card">
-
-    <div class="row">
-
-        <div>
-
-            <div style="font-size:15px;">
-                المستوى
+        <div class="card gradient-card">
+            <div class="row">
+                <div>
+                    <div style="font-size:15px;" id="levelLabel">المستوى</div>
+                    <div id="levelValue" style="font-size:34px;font-weight:bold;">1</div>
+                </div>
+                <div style="font-size:48px;">🔥</div>
             </div>
-
-            <div id="levelValue" style="font-size:34px;font-weight:bold;">
-                1
+            <div style="margin-top:8px;" id="streakText">0 أيام متتالية</div>
+            <div class="progress" style="background:rgba(255,255,255,.35);">
+                <div id="levelProgress" class="progress-fill" style="width:10%;background:white;"></div>
             </div>
-
+            <small id="keepGoingText">استمر! أنت تبلي بلاءً حسناً. 🌟</small>
         </div>
 
-        <div style="font-size:48px;">
-            🔥
+        <div class="stats">
+            <div class="stat"><strong id="xpValue">0</strong><span>XP</span></div>
+            <div class="stat"><strong id="daysValue">0</strong><span id="daysLabel">أيام</span></div>
+            <div class="stat"><strong id="lessonCount">0</strong><span id="lessonsLabel">دروس</span></div>
         </div>
 
-    </div>
-
-    <div style="margin-top:8px;" id="streakText">
-        7 أيام متتالية
-    </div>
-
-    <div class="progress" style="background:rgba(255,255,255,.35);">
-
-        <div id="levelProgress" class="progress-fill" style="width:25%;background:white;">
+        <div class="challenge">
+            <div style="font-size:14px;" id="challengeBadge">⚡ تحدي اليوم (ترتيب كلمات)</div>
+            <h2 id="challengeTitle">رتّب الجملة الإنجليزية</h2>
+            <p id="dailyChallengeSentence" style="font-size:16px;">تعلم / الإنجليزية / أريد / أنا / اليوم</p>
+            <button type="button" onclick="startChallenge()" id="startChallengeBtn">ابدأ التحدي</button>
         </div>
 
-    </div>
-
-    <small>
-        استمر! أنت تبلي بلاءً حسناً. 🌟
-    </small>
-
-</div>
-
-
-<!-- STATS -->
-
-<div class="stats">
-
-    <div class="stat">
-
-        <strong id="xpValue">
-            0
-        </strong>
-
-        <span>
-            XP
-        </span>
-
-    </div>
-
-    <div class="stat">
-
-        <strong id="daysValue">
-            7
-        </strong>
-
-        <span>
-            أيام
-        </span>
-
-    </div>
-
-    <div class="stat">
-
-        <strong id="lessonCount">
-            0
-        </strong>
-
-        <span>
-            دروس
-        </span>
-
-    </div>
-
-</div>
-
-
-<!-- DAILY CHALLENGE -->
-
-<div class="challenge">
-
-    <div style="font-size:14px;">
-        ⚡ تحدي اليوم
-    </div>
-
-    <h2>
-        ترجم الجملة
-    </h2>
-
-    <p id="dailyChallengeSentence" style="font-size:18px;">
-        I am learning English every day.
-    </p>
-
-    <button onclick="startChallenge()">
-        ابدأ التحدي
-    </button>
-
-</div>
-
-
-<!-- DAILY WORD -->
-
-<div class="card">
-
-    <div class="card-title">
-        🧠 كلمة اليوم
-    </div>
-
-    <div class="daily-word">
-
-        <div id="dailyWordEnglish" class="english">
-            improve
+        <div class="card">
+            <div class="card-title" id="wordOfDayTitle">🧠 كلمة اليوم</div>
+            <div class="daily-word">
+                <div id="dailyWordEnglish" class="english">improve</div>
+                <div id="dailyWordArabic" class="arabic">يتحسن / يطوّر</div>
+                <button type="button" class="speak-btn" onclick="speakText('improve')">🔊 استمع للنطق</button>
+            </div>
+            <div id="dailyExample" class="example-box">
+                I want to improve my English.
+                <br><button type="button" class="speak-btn" onclick="speakText('I want to improve my English.')">🔊 نطق الجملة</button>
+            </div>
         </div>
 
-        <div id="dailyWordArabic" class="arabic">
-            يتحسن / يطوّر
+        <div class="action-grid">
+            <button type="button" class="action blue" onclick="openScreen('lessonsScreen')">📚<br><span data-i18n="lessons">متابعة الدروس</span></button>
+            <button type="button" class="action green" onclick="openScreen('chatScreen')">🤖<br>AI Chat</button>
+            <button type="button" class="action orange" onclick="openScreen('achievementsScreen')">🏆<br><span data-i18n="achievements">إنجازاتي</span></button>
+            <button type="button" class="action purple" onclick="openScreen('storeScreen')">🛒<br><span data-i18n="store">متجر RadyLingua</span></button>
         </div>
 
-        <button class="speak-btn" style="margin-top:12px;" onclick="speakDailyWord()">
-            🔊 استمع للنطق
-        </button>
-
-    </div>
-
-    <div id="dailyExample" class="example-box">
-        I want to improve my English.
-    </div>
-
-</div>
-
-
-<!-- ACTIONS GRID -->
-
-<div class="action-grid">
-
-    <button class="action blue" onclick="openScreen('lessonsScreen')">
-        📚<br>متابعة الدروس
-    </button>
-
-    <button class="action green" onclick="openScreen('chatScreen')">
-        🤖<br>AI Chat
-    </button>
-
-    <button class="action orange" onclick="openScreen('achievementsScreen')">
-        🏆<br>إنجازاتي
-    </button>
-
-    <button class="action purple" onclick="openScreen('storeScreen')">
-        🛒<br>متجر RadyLingua
-    </button>
-
-</div>
-
-
-<!-- DAILY LESSON -->
-
-<div class="card">
-
-    <div class="row">
-
-        <div class="card-title">
-            درس اليوم
+        <div class="card">
+            <div class="row">
+                <div class="card-title" data-i18n="dailyLesson">درس اليوم</div>
+                <button type="button" class="secondary-btn" onclick="openScreen('lessonsScreen')" data-i18n="viewAll">عرض الكل</button>
+            </div>
+            <div id="dailyLessonHome"></div>
         </div>
-
-        <button class="secondary-btn" onclick="openScreen('lessonsScreen')">
-            عرض الكل
-        </button>
-
-    </div>
-
-    <div id="dailyLessonHome">
-    </div>
-
-</div>
-
-
-</main>
-
+    </main>
 </section>
 
-
-<!-- ================= LESSONS ================= -->
-
+<!-- LESSONS -->
 <section id="lessonsScreen" class="screen">
-
-<header class="topbar">
-
-    <div>
-        <strong>
-            📚 الدروس
-        </strong>
-    </div>
-
-    <button class="secondary-btn" onclick="openScreen('homeScreen')">
-        الرئيسية
-    </button>
-
-</header>
-
-
-<main class="content">
-
-    <h2>
-        مسار التعلم
-    </h2>
-
-    <div class="card">
-
-        <strong>
-            المستوى المبتدئ
-        </strong>
-
-        <div class="progress">
-
-            <div id="courseProgress" class="progress-fill" style="width:0%;">
-            </div>
-
+    <header class="topbar">
+        <strong data-i18n="lessonsTitle">📚 الدروس</strong>
+        <button type="button" class="secondary-btn" onclick="openScreen('homeScreen')" data-i18n="home">الرئيسية</button>
+    </header>
+    <main class="content">
+        <h2 data-i18n="learningPath">مسار التعلم</h2>
+        <div class="card">
+            <strong data-i18n="beginnerLevel">المستوى المبتدئ</strong>
+            <div class="progress"><div id="courseProgress" class="progress-fill" style="width:0%;"></div></div>
+            <span id="courseProgressText" class="muted">0% مكتمل</span>
         </div>
-
-        <span id="courseProgressText" class="muted">
-            0% مكتمل
-        </span>
-
-    </div>
-
-
-    <div id="lessonsContainer">
-    </div>
-
-</main>
-
+        <div id="lessonsContainer"></div>
+    </main>
 </section>
 
-
-<!-- ================= CHAT ================= -->
-
+<!-- CHAT -->
 <section id="chatScreen" class="screen">
-
-<header class="topbar">
-
-    <div>
-
-        <strong>
-            🤖 AI Chat (Gemini)
-        </strong>
-
-        <div class="muted">
-            تدرب على المحادثة
+    <header class="topbar">
+        <div>
+            <strong>🤖 AI Chat</strong>
+            <div class="muted" id="chatSub">تدرب على المحادثة</div>
         </div>
-
-    </div>
-
-</header>
-
-
-<main class="content">
-
-<div class="card">
-
-    <h3>
-        اختر موقفًا للتدرب عليه
-    </h3>
-
-    <div class="action-grid">
-
-        <button class="action blue" onclick="startChat('doctor')">
-            🏥<br>زيارة الطبيب
-        </button>
-
-        <button class="action green" onclick="startChat('shopping')">
-            🛍️<br>التسوق
-        </button>
-
-        <button class="action orange" onclick="startChat('hotel')">
-            🏨<br>الفندق والسفر
-        </button>
-
-        <button class="action purple" onclick="startChat('job')">
-            💼<br>مقابلة عمل
-        </button>
-
-    </div>
-
-</div>
-
-
-<div id="chatMessages" class="chat-box">
-
-    <div class="message bot">
-        👋 مرحباً! أنا مساعد RadyLingua.
-        اختر موقفًا وابدأ التدريب باللغة الإنجليزية.
-    </div>
-
-</div>
-
-</main>
-
+    </header>
+    <main class="content">
+        <div class="card">
+            <h3 id="chooseTopic">اختر موقفًا للتدرب عليه</h3>
+            <div class="action-grid">
+                <button type="button" class="action blue" onclick="startChat('doctor')">🏥<br>زيارة الطبيب (قريباً)</button>
+                <button type="button" class="action green" onclick="startChat('shopping')">🛍️<br>التسوق (قريباً)</button>
+                <button type="button" class="action orange" onclick="startChat('hotel')">🏨<br>الفندق والسفر (قريباً)</button>
+                <button type="button" class="action purple" onclick="startChat('job')">💼<br>مقابلة عمل (قريباً)</button>
+            </div>
+        </div>
+        <div id="chatMessages" class="chat-box">
+            <div class="message bot">👋 مرحباً! اكتب جملة بالإنجليزية للرد عليها، أو جرّب المواقف (المواقف المخصصة قريباً).</div>
+        </div>
+    </main>
 </section>
 
-
-<!-- ================= ACHIEVEMENTS ================= -->
-
+<!-- ACHIEVEMENTS -->
 <section id="achievementsScreen" class="screen">
-
-<header class="topbar">
-
-    <strong>
-        🏆 إنجازاتي
-    </strong>
-
-</header>
-
-
-<main class="content">
-
-<div class="card">
-
-    <h2>
-        إحصائيات التعلم
-    </h2>
-
-    <div class="stats">
-
-        <div class="stat">
-
-            <strong id="achievementXP">
-                0
-            </strong>
-
-            <span>
-                XP
-            </span>
-
+    <header class="topbar"><strong data-i18n="achievementsTitle">🏆 إنجازاتي</strong></header>
+    <main class="content">
+        <div class="card">
+            <h2 data-i18n="statsTitle">إحصائيات التعلم</h2>
+            <div class="stats">
+                <div class="stat"><strong id="achievementXP">0</strong><span>XP</span></div>
+                <div class="stat"><strong id="achievementDays">0</strong><span id="streakLabel">أيام متتالية</span></div>
+                <div class="stat"><strong id="completedLessons">0</strong><span id="completedLabel">دروس مكتملة</span></div>
+            </div>
         </div>
-
-        <div class="stat">
-
-            <strong id="achievementDays">
-                7
-            </strong>
-
-            <span>
-                أيام متتالية
-            </span>
-
+        <div class="card">
+            <h3 id="unlockedContentTitle">المحتوى المفتوح بعد الدفع</h3>
+            <div id="unlockedList" class="muted">لا يوجد محتوى مفتوح بعد.</div>
         </div>
-
-        <div class="stat">
-
-            <strong id="completedLessons">
-                0
-            </strong>
-
-            <span>
-                دروس مكتملة
-            </span>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<div class="card">
-
-    <h3>
-        الشارات
-    </h3>
-
-    <div class="action-grid">
-
-        <div class="action orange">
-            🔥<br>بداية قوية
-        </div>
-
-        <div class="action blue">
-            📚<br>محب التعلم
-        </div>
-
-        <div class="action green">
-            🗣️<br>متحدث
-        </div>
-
-        <div class="action purple">
-            ⭐<br>1000 XP
-        </div>
-
-    </div>
-
-</div>
-
-</main>
-
+    </main>
 </section>
 
-
-<!-- ================= STORE ================= -->
-
+<!-- STORE -->
 <section id="storeScreen" class="screen">
-
-<header class="topbar">
-
-    <div>
-
-        <strong>
-            🛒 متجر RadyLingua
-        </strong>
-
-        <div class="muted">
-            منتجات تعليمية مميزة
+    <header class="topbar">
+        <div>
+            <strong data-i18n="storeTitle">🛒 متجر RadyLingua</strong>
+            <div class="muted" id="storeSub">يُفتح المحتوى بعد اكتمال الدفع فقط</div>
         </div>
-
-    </div>
-
-</header>
-
-
-<main class="content">
-
-<div class="card purple-card">
-
-    <h2>
-        RadyLingua Premium
-    </h2>
-
-    <p>
-        افتح محتوى تعليميًا متقدمًا وميزات إضافية.
-    </p>
-
-    <strong style="font-size:25px;">
-        40 π
-    </strong>
-
-</div>
-
-
-<div class="product">
-
-    <div class="row">
-
-        <div class="product-icon">
-            📘
+    </header>
+    <main class="content">
+        <div class="product">
+            <div class="row">
+                <div class="product-icon">📘</div>
+                <div style="flex:1;">
+                    <h3>دليل المحادثة التفاعلي</h3>
+                    <p class="muted">كتاب تعليمي مع تدريبات للمحادثة اليومية.</p>
+                    <span id="badge_guide" class="unlocked-badge" style="display:none;">✓ مفتوح</span>
+                </div>
+            </div>
+            <div class="row" style="margin-top:15px;">
+                <span class="pi-price">10 π</span>
+                <button type="button" class="buy-btn" onclick="buyProduct('guide','دليل المحادثة التفاعلي',10)">اشترِ بـ π</button>
+            </div>
         </div>
-
-        <div style="flex:1;">
-
-            <h3>
-                دليل المحادثة التفاعلي
-            </h3>
-
-            <p class="muted">
-                كتاب تعليمي مع تدريبات للمحادثة اليومية.
-            </p>
-
+        <div class="product">
+            <div class="row">
+                <div class="product-icon">🎓</div>
+                <div style="flex:1;">
+                    <h3>كورس الإنجليزية الشاملة</h3>
+                    <p class="muted">دروس وكورسات متقدمة لدعم رحلة التعلم.</p>
+                    <span id="badge_course" class="unlocked-badge" style="display:none;">✓ مفتوح</span>
+                </div>
+            </div>
+            <div class="row" style="margin-top:15px;">
+                <span class="pi-price">40 π</span>
+                <button type="button" class="buy-btn" onclick="buyProduct('course','كورس الإنجليزية الشاملة',40)">اشترِ بـ π</button>
+            </div>
         </div>
-
-    </div>
-
-    <div class="row" style="margin-top:15px;">
-
-        <span class="pi-price">
-            10 π
-        </span>
-
-        <button class="buy-btn" onclick="buyProduct('دليل المحادثة التفاعلي',10)">
-            اشترِ بـ π
-        </button>
-
-    </div>
-
-</div>
-
-
-<div class="product">
-
-    <div class="row">
-
-        <div class="product-icon">
-            🎓
+        <div class="product">
+            <div class="row">
+                <div class="product-icon">🗣️</div>
+                <div style="flex:1;">
+                    <h3>تدريب النطق بالذكاء الاصطناعي</h3>
+                    <p class="muted">تدريب متخصص على النطق والمحادثة.</p>
+                    <span id="badge_speaking" class="unlocked-badge" style="display:none;">✓ مفتوح</span>
+                </div>
+            </div>
+            <div class="row" style="margin-top:15px;">
+                <span class="pi-price">16 π</span>
+                <button type="button" class="buy-btn" onclick="buyProduct('speaking','تدريب النطق بالذكاء الاصطناعي',16)">اشترِ بـ π</button>
+            </div>
         </div>
-
-        <div style="flex:1;">
-
-            <h3>
-                كورس الإنجليزية الشاملة
-            </h3>
-
-            <p class="muted">
-                دروس وكورسات متقدمة لدعم رحلة التعلم.
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="row" style="margin-top:15px;">
-
-        <span class="pi-price">
-            40 π
-        </span>
-
-        <button class="buy-btn" onclick="buyProduct('كورس الإنجليزية الشاملة',40)">
-            اشترِ بـ π
-        </button>
-
-    </div>
-
-</div>
-
-
-<div class="product">
-
-    <div class="row">
-
-        <div class="product-icon">
-            🗣️
-        </div>
-
-        <div style="flex:1;">
-
-            <h3>
-                تدريب النطق بالذكاء الاصطناعي
-            </h3>
-
-            <p class="muted">
-                تدريب متخصص على النطق والمحادثة.
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="row" style="margin-top:15px;">
-
-        <span class="pi-price">
-            16 π
-        </span>
-
-        <button class="buy-btn" onclick="buyProduct('تدريب النطق بالذكاء الاصطناعي',16)">
-            اشترِ بـ π
-        </button>
-
-    </div>
-
-</div>
-
-</main>
-
+    </main>
 </section>
 
-
-<!-- ================= SETTINGS ================= -->
-
+<!-- SETTINGS -->
 <section id="settingsScreen" class="screen">
-
-<header class="topbar">
-
-    <strong>
-        ⚙️ الإعدادات والمعلومات
-    </strong>
-
-</header>
-
-
-<main class="content">
-
-<div class="setting">
-
-    <div class="row">
-
-        <strong>
-            🌐 لغة التطبيق
-        </strong>
-
-        <button onclick="showWelcome()">
-            تغيير
-        </button>
-
-    </div>
-
-</div>
-
-<div class="setting">
-
-    <div class="row">
-
-        <strong>
-            📢 مشاركة التطبيق
-        </strong>
-
-        <button onclick="openShareModal()">
-            مشاركة
-        </button>
-
-    </div>
-
-</div>
-
-<div class="setting">
-
-    <strong>
-        ℹ️ نبذة عن RadyLingua
-    </strong>
-
-    <p class="muted" style="margin-top:8px; line-height:1.6;">
-        <strong>RadyLingua (رضي لينجوا)</strong> تطبيق تعليمي تفاعلي ذكي يساعد الناطقين باللغة العربية على تعلّم وممارسة اللغة الإنجليزية بسلاسة عبر الذكاء الاصطناعي وتقنيات تطبيقات Pi Network.
-    </p>
-
-</div>
-
-<div class="setting">
-
-    <strong>
-        👨‍💻 معلومات المطور والتواصل
-    </strong>
-
-    <p class="muted" style="margin-top:8px; line-height:1.6;">
-        <strong>تطوير:</strong> Ismail Ahmed Ismail (إسماعيل أحمد إسماعيل)<br>
-        <strong>البريد الإلكتروني:</strong> asmaylalrdy744@gmail.com
-    </p>
-
-</div>
-
-
-<div class="setting">
-
-    <strong>
-        🔒 سياسة الخصوصية
-    </strong>
-
-    <p class="muted" style="margin-top:8px; line-height:1.6;">
-        RadyLingua يحترم خصوصية المستخدم ولا يطلب بيانات غير ضرورية. يتم حفظ تقدمك وإحصائيات التعلم محلياً على جهازك لتوفير السرعة وسهولة الاستخدام.
-    </p>
-
-</div>
-
-
-<div class="setting">
-
-    <strong>
-        📄 شروط الاستخدام
-    </strong>
-
-    <p class="muted" style="margin-top:8px; line-height:1.6;">
-        استخدام التطبيق يعني الموافقة على شروط RadyLingua والاستفادة من المحتوى المتاح لأغراض التعلم الشخصي.
-    </p>
-
-</div>
-
-</main>
-
+    <header class="topbar"><strong data-i18n="settingsTitle">⚙️ الإعدادات والمعلومات</strong></header>
+    <main class="content">
+        <div class="setting">
+            <div class="row">
+                <strong>🌐 لغة التطبيق / Language</strong>
+                <button type="button" onclick="showWelcome()">تغيير</button>
+            </div>
+        </div>
+        <div class="setting">
+            <div class="row">
+                <strong>📢 مشاركة التطبيق</strong>
+                <button type="button" onclick="openShareModal()">مشاركة</button>
+            </div>
+        </div>
+        <div class="setting">
+            <strong>ℹ️ نبذة عن RadyLingua</strong>
+            <p class="muted" style="margin-top:8px;line-height:1.6;">تطبيق تعليمي لتعلم الإنجليزية مع دعم Pi Network.</p>
+        </div>
+        <div class="setting">
+            <strong>👨‍💻 معلومات المطور</strong>
+            <p class="muted" style="margin-top:8px;line-height:1.6;">Ismail Ahmed Ismail<br>asmaylalrdy744@gmail.com</p>
+        </div>
+    </main>
 </section>
 
-
-<!-- ================= BOTTOM NAVIGATION ================= -->
-
+<!-- NAV -->
 <nav id="bottomNav" class="bottom-nav">
-
-<button class="nav-btn active" data-screen="homeScreen" onclick="openScreen('homeScreen')">
-    <span class="icon">🏠</span>الرئيسية
-</button>
-
-<button class="nav-btn" data-screen="lessonsScreen" onclick="openScreen('lessonsScreen')">
-    <span class="icon">📚</span>الدروس
-</button>
-
-<button class="nav-btn" data-screen="chatScreen" onclick="openScreen('chatScreen')">
-    <span class="icon">💬</span>AI Chat
-</button>
-
-<button class="nav-btn" data-screen="achievementsScreen" onclick="openScreen('achievementsScreen')">
-    <span class="icon">🏆</span>إنجازاتي
-</button>
-
-<button class="nav-btn" data-screen="storeScreen" onclick="openScreen('storeScreen')">
-    <span class="icon">🛒</span>المتجر
-</button>
-
-<button class="nav-btn" data-screen="settingsScreen" onclick="openScreen('settingsScreen')">
-    <span class="icon">⚙️</span>الإعدادات
-</button>
-
+    <button type="button" class="nav-btn active" data-screen="homeScreen" onclick="openScreen('homeScreen')"><span class="icon">🏠</span><span data-i18n="home">الرئيسية</span></button>
+    <button type="button" class="nav-btn" data-screen="lessonsScreen" onclick="openScreen('lessonsScreen')"><span class="icon">📚</span><span data-i18n="lessonsShort">الدروس</span></button>
+    <button type="button" class="nav-btn" data-screen="chatScreen" onclick="openScreen('chatScreen')"><span class="icon">💬</span>AI Chat</button>
+    <button type="button" class="nav-btn" data-screen="achievementsScreen" onclick="openScreen('achievementsScreen')"><span class="icon">🏆</span><span data-i18n="achievementsShort">إنجازاتي</span></button>
+    <button type="button" class="nav-btn" data-screen="storeScreen" onclick="openScreen('storeScreen')"><span class="icon">🛒</span><span data-i18n="storeShort">المتجر</span></button>
+    <button type="button" class="nav-btn" data-screen="settingsScreen" onclick="openScreen('settingsScreen')"><span class="icon">⚙️</span><span data-i18n="settingsShort">الإعدادات</span></button>
 </nav>
 
-
-<!-- CHAT INPUT -->
-
 <div id="chatInput" class="chat-input">
-
-<input id="messageInput" type="text" placeholder="اكتب بالإنجليزية...">
-
-<button onclick="sendMessage()">
-    ➤
-</button>
-
+    <input id="messageInput" type="text" placeholder="اكتب بالإنجليزية...">
+    <button type="button" onclick="sendMessage()">➤</button>
+</div>
 </div>
 
-</div>
-
-
-<!-- ================= SHARE MODAL ================= -->
-
+<!-- SHARE MODAL -->
 <div id="shareModal" class="modal">
-
-<div class="modal-box">
-
-<button class="close" onclick="closeShareModal()">×</button>
-
-<h3 style="margin-top:5px;">📢 اختر منصة لمشاركة الرابط</h3>
-
-<div class="share-grid">
-
-    <button class="share-btn-item whatsapp" onclick="shareTo('whatsapp')">واتساب</button>
-
-    <button class="share-btn-item telegram" onclick="shareTo('telegram')">تلغرام</button>
-
-    <button class="share-btn-item facebook" onclick="shareTo('facebook')">فيس بوك</button>
-
-    <button class="share-btn-item x" onclick="shareTo('x')">منصة X</button>
-
-    <button class="share-btn-item copy" onclick="shareTo('copy')">📋 نسخ رابط المنصة</button>
-
+    <div class="modal-box">
+        <button type="button" class="close" onclick="closeModal('shareModal')">×</button>
+        <h3>📢 مشاركة الرابط</h3>
+        <div class="share-grid">
+            <button type="button" class="share-btn-item whatsapp" onclick="shareTo('whatsapp')">واتساب</button>
+            <button type="button" class="share-btn-item telegram" onclick="shareTo('telegram')">تلغرام</button>
+            <button type="button" class="share-btn-item facebook" onclick="shareTo('facebook')">فيس بوك</button>
+            <button type="button" class="share-btn-item x" onclick="shareTo('x')">منصة X</button>
+            <button type="button" class="share-btn-item copy" onclick="shareTo('copy')">📋 نسخ الرابط</button>
+        </div>
+    </div>
 </div>
 
-<button class="secondary-btn" style="width:100%; justify-content:center;" onclick="closeShareModal()">إغلاق</button>
-
+<!-- CHALLENGE MODAL (WORD ORDER) -->
+<div id="challengeModal" class="modal">
+    <div class="modal-box">
+        <button type="button" class="close" onclick="closeModal('challengeModal')">×</button>
+        <h2>⚡ تحدي ترتيب الكلمات</h2>
+        <p id="challengeHint">رتّب الكلمات لتكوين جملة صحيحة:</p>
+        <div id="selectedWords" class="example-box" style="min-height:48px;"></div>
+        <div id="wordBank" class="word-bank"></div>
+        <div class="row">
+            <button type="button" class="secondary-btn" onclick="resetChallengeWords()">إعادة</button>
+            <button type="button" class="primary-btn" style="margin-top:0;" onclick="checkChallenge()">تحقق</button>
+        </div>
+    </div>
 </div>
-
-</div>
-
-
-<!-- TOAST -->
 
 <div id="toast" class="toast"></div>
-
-
-<!-- CHALLENGE MODAL -->
-
-<div id="challengeModal" class="modal">
-
-<div class="modal-box">
-
-<button class="close" onclick="closeModal('challengeModal')">×</button>
-
-<h2>⚡ تحدي اليوم</h2>
-
-<p>ترجم الجملة التالية إلى العربية:</p>
-
-<div id="challengeQuestion" class="card" style="font-size:20px;text-align:center;">
-    I am learning English every day.
 </div>
-
-<input id="challengeAnswer" type="text" placeholder="اكتب إجابتك هنا..." style="width:100%; padding:14px; border:1px solid #ddd; border-radius:12px; font-size:16px;">
-
-<button class="primary-btn" onclick="checkChallenge()">تحقق من الإجابة</button>
-
-</div>
-
-</div>
-
 
 <script>
-
-/* ================= LOCAL STORAGE DATA ================= */
-
-let appData = JSON.parse(localStorage.getItem("rady_app_data") || "{\"xp\":0,\"completedLessons\":0}");
+const STORAGE_KEY = "rady_state_v2";
+let state = loadState();
 let currentUser = null;
+let piReady = false;
+let selectedChallenge = [];
+const challengeTarget = ["I", "want", "to", "learn", "English"];
 
-// INIT PI SDK
+function loadState() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+            lang: raw.lang === "en" ? "en" : "ar",
+            xp: Number(raw.xp || 0),
+            streak: Number(raw.streak || 0),
+            lastChallengeDay: raw.lastChallengeDay || "",
+            completedLessons: Array.isArray(raw.completedLessons) ? raw.completedLessons : [],
+            unlocked: Array.isArray(raw.unlocked) ? raw.unlocked : []
+        };
+    } catch (_) {
+        return { lang:"ar", xp:0, streak:0, lastChallengeDay:"", completedLessons:[], unlocked:[] };
+    }
+}
+function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
 window.addEventListener("load", () => {
     try {
-        if (window.Pi) window.Pi.init({ version: "2.0", sandbox: true });
-    } catch (e) {}
+        if (window.Pi && typeof window.Pi.init === "function") {
+            window.Pi.init({ version: "2.0", sandbox: true });
+            piReady = true;
+        }
+    } catch (e) {
+        piReady = false;
+    }
+    applyLanguage(state.lang);
+    updateUI();
 });
 
-function reloadApp(){
-    window.location.reload();
+function selectLanguage(lang) {
+    state.lang = lang === "en" ? "en" : "ar";
+    saveState();
+    applyLanguage(state.lang);
+    showToast(lang === "en" ? "Language set to English" : "تم اختيار العربية");
 }
 
-function selectLanguage(lang){
-    showToast("تم اختيار اللغة");
-}
+function applyLanguage(lang) {
+    const isEn = lang === "en";
+    document.documentElement.lang = isEn ? "en" : "ar";
+    document.documentElement.dir = isEn ? "ltr" : "rtl";
+    document.getElementById("langArBtn").classList.toggle("selected", !isEn);
+    document.getElementById("langEnBtn").classList.toggle("selected", isEn);
 
-/* ================= PI NETWORK AUTHENTICATION ================= */
-
-function loginWithPi(){
-    if (!window.Pi) {
-        showToast("يرجى فتح التطبيق من متصفح Pi Browser");
-        return;
-    }
-    showToast("جاري فتح نافذة المصادقة...");
-    
-    window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound)
-    .then(function(auth) {
-        currentUser = auth.user;
-        showToast("تم الدخول بنجاح! أهلاً " + auth.user.username);
-        startApp(auth.user.username);
-    }).catch(function(error) {
-        console.log("Pi Auth Error:", error);
-        showToast("فشلت المصادقة مع شبكة Pi");
+    const map = {
+        welcomeSubtitle: isEn ? "RadyLingua<br>Learn English simply and smartly." : "رضي لينجوا<br>تعلم الإنجليزية بطريقة ذكية، بسيطة وممتعة.",
+        homeGreeting: isEn ? "Welcome to RadyLingua 👋" : "مرحباً بك في رضي لينجوا 👋",
+        homeSub: isEn ? "Continue your English journey" : "واصل رحلة تعلم الإنجليزية",
+        levelLabel: isEn ? "Level" : "المستوى",
+        keepGoingText: isEn ? "Keep going! 🌟" : "استمر! أنت تبلي بلاءً حسناً. 🌟",
+        daysLabel: isEn ? "Days" : "أيام",
+        lessonsLabel: isEn ? "Lessons" : "دروس",
+        challengeBadge: isEn ? "⚡ Daily Challenge (Word Order)" : "⚡ تحدي اليوم (ترتيب كلمات)",
+        challengeTitle: isEn ? "Arrange the sentence" : "رتّب الجملة الإنجليزية",
+        startChallengeBtn: isEn ? "Start Challenge" : "ابدأ التحدي",
+        wordOfDayTitle: isEn ? "🧠 Word of the Day" : "🧠 كلمة اليوم"
+    };
+    Object.entries(map).forEach(([id, html]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
     });
 }
 
-function guestLogin(provider){
-    showToast("تم الدخول عبر " + provider);
-    startApp("زائر");
+function loginWithPi() {
+    if (!window.Pi || !piReady || typeof window.Pi.authenticate !== "function") {
+        showToast("Pi SDK غير متاح هنا — يمكنك المتابعة كضيف");
+        return;
+    }
+    window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound)
+        .then(auth => {
+            currentUser = auth && auth.user ? auth.user : { username: "PiUser" };
+            showToast("تم الدخول بنجاح: " + currentUser.username);
+            startApp(currentUser.username);
+        })
+        .catch(() => {
+            showToast("فشلت مصادقة Pi — يمكنك المتابعة كضيف");
+        });
 }
 
-function startApp(username){
+function guestComingSoon(provider) {
+    showToast(provider + " — قريباً");
+}
+
+function startApp(username) {
     document.getElementById("welcomeScreen").classList.remove("active");
     document.getElementById("mainApp").style.display = "block";
     document.getElementById("bottomNav").classList.add("active");
-    document.getElementById("welcomeUser").textContent = "أهلاً بك (" + username + ") 👋";
+    document.getElementById("welcomeUser").textContent = (state.lang === "en" ? "Welcome " : "أهلاً بك ") + username + " 👋";
     updateUI();
     openScreen("homeScreen");
 }
 
-function hideAllScreens(){
+function showWelcome() {
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-}
-
-function showWelcome(){
-    hideAllScreens();
     document.getElementById("mainApp").style.display = "none";
     document.getElementById("bottomNav").classList.remove("active");
+    document.getElementById("chatInput").classList.remove("active");
     document.getElementById("welcomeScreen").classList.add("active");
 }
 
-function openScreen(id){
-    hideAllScreens();
+function openScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     const target = document.getElementById(id);
-    if(target) target.classList.add("active");
-    
+    if (target) target.classList.add("active");
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.screen === id));
     document.getElementById("chatInput").classList.toggle("active", id === "chatScreen");
-    
-    if(id === "lessonsScreen") renderLessons();
-    window.scrollTo({ top:0, behavior:"smooth" });
+    if (id === "lessonsScreen") renderLessons();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function reloadApp() { window.location.reload(); }
 
-/* ================= LESSONS DATABASE (FULL 8 LESSONS) ================= */
-
-const lessonDatabase = [
+/* LESSON 1 FULL + QUIZ */
+const lessons = [
     {
-        id:1,
-        title:"التحيات الأساسية",
-        level:"مبتدئ",
-        duration:"5:30",
-        xp:50,
-        words:[
-            { english:"Hello", arabic:"مرحبًا" },
-            { english:"Good morning", arabic:"صباح الخير" }
+        id: 1,
+        title: "الدرس 1: أساسيات مبتدئ (5 كلمات)",
+        level: "مبتدئ",
+        xp: 50,
+        items: [
+            { en: "Hello", ar: "مرحبًا", ex: "Hello, how are you today?" },
+            { en: "Thank you", ar: "شكرًا لك", ex: "Thank you for your help." },
+            { en: "Please", ar: "من فضلك", ex: "Please open the book." },
+            { en: "Water", ar: "ماء", ex: "I need a glass of water." },
+            { en: "Learn", ar: "يتعلم", ex: "We learn English every day." }
         ],
-        examples:[
-            "Hello! How are you?",
-            "Good morning, my friend."
-        ]
-    },
-    {
-        id:2,
-        title:"التعريف بالنفس",
-        level:"مبتدئ",
-        duration:"7:15",
-        xp:40,
-        words:[
-            { english:"My name is", arabic:"اسمي هو" },
-            { english:"I am from", arabic:"أنا من" }
-        ],
-        examples:[
-            "My name is Ahmed.",
-            "I am from Sudan."
-        ]
-    },
-    {
-        id:3,
-        title:"المحادثات اليومية",
-        level:"مبتدئ",
-        duration:"10:45",
-        xp:50,
-        words:[
-            { english:"How are you?", arabic:"كيف حالك؟" },
-            { english:"What's up?", arabic:"ما الأخبار؟" }
-        ],
-        examples:[
-            "How are you today?",
-            "What's up, my friend?"
-        ]
-    },
-    {
-        id:4,
-        title:"الوقت والأيام",
-        level:"مبتدئ",
-        duration:"8:20",
-        xp:45,
-        words:[
-            { english:"Today", arabic:"اليوم" },
-            { english:"Tomorrow", arabic:"غدًا" }
-        ],
-        examples:[
-            "I am busy today.",
-            "See you tomorrow."
-        ]
-    },
-    {
-        id:5,
-        title:"الطعام والشراب",
-        level:"مبتدئ",
-        duration:"9:10",
-        xp:55,
-        words:[
-            { english:"Water", arabic:"ماء" },
-            { english:"Food", arabic:"طعام" }
-        ],
-        examples:[
-            "I need some water.",
-            "The food is delicious."
-        ]
-    },
-    {
-        id:6,
-        title:"السفر",
-        level:"متوسط",
-        duration:"11:30",
-        xp:60,
-        words:[
-            { english:"Airport", arabic:"مطار" },
-            { english:"Ticket", arabic:"تذكرة" }
-        ],
-        examples:[
-            "Where is the airport?",
-            "I need a ticket."
-        ]
-    },
-    {
-        id:7,
-        title:"العمل",
-        level:"متوسط",
-        duration:"12:20",
-        xp:65,
-        words:[
-            { english:"Meeting", arabic:"اجتماع" },
-            { english:"Manager", arabic:"مدير" }
-        ],
-        examples:[
-            "The meeting starts at nine.",
-            "I need to speak with my manager."
-        ]
-    },
-    {
-        id:8,
-        title:"الإنجليزية التجارية",
-        level:"متقدم",
-        duration:"15:20",
-        xp:75,
-        words:[
-            { english:"Business", arabic:"أعمال" },
-            { english:"Customer", arabic:"عميل" }
-        ],
-        examples:[
-            "Our business is growing.",
-            "The customer is waiting."
-        ]
+        quiz: { q: "ما معنى كلمة Water؟", options: ["كتاب", "ماء", "مدرسة"], answer: "ماء" }
     }
 ];
 
-const dailyContent = {
-    word:"improve",
-    arabic:"يتحسن / يطوّر",
-    example:"I want to improve my English.",
-    challenge:"I practice English every morning."
-};
-
-function renderLessons(){
+function renderLessons() {
     const container = document.getElementById("lessonsContainer");
-    if(!container) return;
-
+    if (!container) return;
     container.innerHTML = "";
-    const completedIds = JSON.parse(localStorage.getItem("rady_completed_ids") || "[]");
 
-    lessonDatabase.forEach(lesson => {
-        const completed = completedIds.includes(lesson.id);
-        const element = document.createElement("div");
-        element.className = "lesson";
+    lessons.forEach(lesson => {
+        const done = state.completedLessons.includes(lesson.id);
+        const card = document.createElement("div");
+        card.className = "lesson";
 
-        let wordsHTML = lesson.words.map(w => `<p><strong>${w.english}</strong> — ${w.arabic} <button class="speak-btn" onclick="speakText('${escapeJS(w.english)}')">🔊 نطق</button></p>`).join("");
-        let examplesHTML = lesson.examples.map(ex => `<div class="example-box">${ex}<br><button class="speak-btn" onclick="speakText('${escapeJS(ex)}')">🔊 استماع</button></div>`).join("");
+        const wordsHtml = lesson.items.map(it => `
+            <div class="word-row">
+                <strong>${it.en}</strong> — ${it.ar}<br>
+                <span class="muted">${it.ex}</span><br>
+                <button type="button" class="speak-btn" onclick="speakText('${escapeAttr(it.en)}')">🔊 كلمة</button>
+                <button type="button" class="speak-btn" onclick="speakText('${escapeAttr(it.ex)}')">🔊 جملة</button>
+            </div>
+        `).join("");
 
-        element.innerHTML = `
+        const optsHtml = lesson.quiz.options.map(opt => `
+            <button type="button" class="quiz-opt" data-lesson="${lesson.id}" data-opt="${escapeAttr(opt)}">${opt}</button>
+        `).join("");
+
+        card.innerHTML = `
             <div class="row">
                 <div class="lesson-number">${lesson.id}</div>
                 <div style="flex:1;">
                     <h3>${lesson.title}</h3>
-                    <div class="lesson-meta">${lesson.level} • ${lesson.duration} دقيقة • ${lesson.xp} XP</div>
+                    <div class="lesson-meta">${lesson.level} • +${lesson.xp} XP</div>
                 </div>
             </div>
-            <hr>${wordsHTML}${examplesHTML}
-            <button class="lesson-btn ${completed ? "completed" : ""}" ${completed ? "disabled" : ""} onclick="completeLessonById(${lesson.id}, ${lesson.xp}, this)">
-                ${completed ? "✓ مكتمل" : "ابدأ الدرس"}
-            </button>
+            ${wordsHtml}
+            <div class="quiz-box">
+                <strong>اختبار الدرس: ${lesson.quiz.q}</strong>
+                <div id="quizOpts_${lesson.id}">${optsHtml}</div>
+                <div id="quizStatus_${lesson.id}" class="muted">${done ? "✓ مكتمل" : ""}</div>
+            </div>
         `;
-        container.appendChild(element);
+        container.appendChild(card);
     });
 
-    const percentage = Math.min(100, Math.round((completedIds.length / lessonDatabase.length) * 100));
-    document.getElementById("courseProgress").style.width = percentage + "%";
-    document.getElementById("courseProgressText").textContent = percentage + "% مكتمل";
+    container.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.lesson);
+            const chosen = btn.dataset.opt;
+            const lesson = lessons.find(l => l.id === id);
+            if (!lesson) return;
+            if (chosen !== lesson.quiz.answer) {
+                showToast("إجابة غير صحيحة، حاول مرة أخرى");
+                return;
+            }
+            if (!state.completedLessons.includes(id)) {
+                state.completedLessons.push(id);
+                state.xp += lesson.xp;
+                saveState();
+                updateUI();
+                showToast("أحسنت! +" + lesson.xp + " XP");
+            }
+            renderLessons();
+        });
+    });
+
+    const pct = Math.round((state.completedLessons.length / lessons.length) * 100);
+    document.getElementById("courseProgress").style.width = pct + "%";
+    document.getElementById("courseProgressText").textContent = pct + "% مكتمل";
 }
 
-function completeLessonById(lessonId, xp, button){
-    let completed = JSON.parse(localStorage.getItem("rady_completed_ids") || "[]");
-    if(completed.includes(lessonId)) return;
-
-    completed.push(lessonId);
-    localStorage.setItem("rady_completed_ids", JSON.stringify(completed));
-
-    appData.completedLessons = Number(appData.completedLessons || 0) + 1;
-    appData.xp = Number(appData.xp || 0) + xp;
-    localStorage.setItem("rady_app_data", JSON.stringify(appData));
-
-    if(button){
-        button.textContent = "✓ مكتمل";
-        button.disabled = true;
-        button.classList.add("completed");
-    }
-
-    updateUI();
-    showToast("أحسنت! حصلت على " + xp + " XP 🎉");
-}
-
-function renderDailyLesson(){
-    const container = document.getElementById("dailyLessonHome");
-    if(!container) return;
-
-    const lesson = lessonDatabase[0];
-    const completedIds = JSON.parse(localStorage.getItem("rady_completed_ids") || "[]");
-    const completed = completedIds.includes(lesson.id);
-
-    container.innerHTML = `
+function renderDailyLesson() {
+    const el = document.getElementById("dailyLessonHome");
+    if (!el) return;
+    const done = state.completedLessons.includes(1);
+    el.innerHTML = `
         <div class="lesson">
-            <div class="row">
-                <div class="lesson-number">${lesson.id}</div>
-                <div style="flex:1;">
-                    <h3>${lesson.title}</h3>
-                    <div class="lesson-meta">${lesson.level} • ${lesson.duration} دقيقة • ${lesson.xp} XP</div>
-                </div>
-            </div>
-            <button class="lesson-btn ${completed ? "completed" : ""}" ${completed ? "disabled" : ""} onclick="completeLessonById(${lesson.id}, ${lesson.xp}, this)">
-                ${completed ? "✓ مكتمل" : "ابدأ الدرس"}
+            <strong>الدرس 1: أساسيات مبتدئ (5 كلمات + اختبار)</strong>
+            <button type="button" class="lesson-btn ${done ? "completed" : ""}" onclick="openScreen('lessonsScreen')">
+                ${done ? "✓ مكتمل — مراجعة" : "ابدأ الدرس"}
             </button>
         </div>
     `;
 }
 
-function updateUI(){
-    document.getElementById("xpValue").textContent = appData.xp;
-    document.getElementById("achievementXP").textContent = appData.xp;
-    document.getElementById("lessonCount").textContent = appData.completedLessons;
-    document.getElementById("completedLessons").textContent = appData.completedLessons;
-
-    const level = Math.max(1, Math.floor((appData.xp || 0) / 400) + 1);
-    document.getElementById("levelValue").textContent = level;
-    document.getElementById("levelProgress").style.width = Math.max(10, (((appData.xp || 0) % 400) / 400) * 100) + "%";
-
-    renderDailyLesson();
-}
-
-
-/* ================= SPEECH ENGINE ================= */
-
-function speakText(text){
-    showToast("جاري التشغيل: " + text);
-    try {
-        if('speechSynthesis' in window && window.speechSynthesis){
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = "en-US";
-            utterance.rate = 0.85;
-            window.speechSynthesis.speak(utterance);
-        } else {
-            const audio = new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&q=" + encodeURIComponent(text) + "&tl=en");
-            audio.play();
-        }
-    } catch(e) {
-        const audio = new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&q=" + encodeURIComponent(text) + "&tl=en");
-        audio.play().catch(() => showToast("يرجى الضغط للتأكيد وتفعيل الصوت"));
-    }
-}
-
-function speakDailyWord(){
-    speakText(dailyContent.word);
-}
-
-
-/* ================= PI PAYMENTS ================= */
-
-function onIncompletePaymentFound(payment) {
-    if (payment) {
-        fetch("/api/complete", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ paymentId: payment.identifier, txid: payment.transaction.txid })
-        });
-    }
-}
-
-function buyProduct(productName, price){
-    if(!window.Pi || !currentUser){
-        showToast("يرجى تسجيل الدخول أولاً عبر Sign-in with Pi Network");
+/* SPEECH */
+function speakText(text) {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        showToast("المتصفح لا يدعم نطق النصوص");
         return;
     }
+    try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.onerror = () => showToast("تعذر تشغيل النطق في هذا المتصفح");
+        window.speechSynthesis.speak(u);
+    } catch (_) {
+        showToast("المتصفح لا يدعم نطق النصوص");
+    }
+}
 
+/* DAILY CHALLENGE (WORD ORDER) */
+function startChallenge() {
+    resetChallengeWords();
+    document.getElementById("challengeModal").classList.add("show");
+}
+function resetChallengeWords() {
+    selectedChallenge = [];
+    const bank = ["English", "want", "I", "learn", "to"];
+    const bankEl = document.getElementById("wordBank");
+    bankEl.innerHTML = "";
+    bank.forEach((w, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "word-chip";
+        b.textContent = w;
+        b.onclick = () => {
+            if (b.classList.contains("used")) return;
+            b.classList.add("used");
+            selectedChallenge.push({ w, btn: b });
+            renderSelectedWords();
+        };
+        bankEl.appendChild(b);
+    });
+    renderSelectedWords();
+}
+function renderSelectedWords() {
+    document.getElementById("selectedWords").textContent = selectedChallenge.map(x => x.w).join(" ");
+}
+function checkChallenge() {
+    const attempt = selectedChallenge.map(x => x.w).join(" ");
+    if (attempt !== challengeTarget.join(" ")) {
+        showToast("الترتيب غير صحيح، أعد المحاولة");
+        return;
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastChallengeDay !== today) {
+        state.streak += 1;
+        state.lastChallengeDay = today;
+        state.xp += 25;
+        saveState();
+        updateUI();
+        showToast("ممتاز! +25 XP وتم حفظ السلسلة");
+    } else {
+        showToast("أنهيت تحدي اليوم بالفعل");
+    }
+    closeModal("challengeModal");
+}
+
+/* PI PAYMENTS */
+function onIncompletePaymentFound() {
+    showToast("تم رصد دفعة غير مكتملة — قريباً للمزامنة التلقائية");
+}
+
+function buyProduct(key, title, price) {
+    if (!window.Pi || !piReady || typeof window.Pi.createPayment !== "function") {
+        showToast("الدفع عبر Pi متاح داخل Pi Browser فقط");
+        return;
+    }
+    if (!currentUser) {
+        showToast("يرجى تسجيل الدخول عبر Pi أولاً");
+        return;
+    }
     window.Pi.createPayment({
         amount: price,
-        memo: "RadyLingua - " + productName,
-        metadata: { product: productName }
+        memo: "RadyLingua - " + title,
+        metadata: { item: key }
     }, {
-        onReadyForServerApproval: function(paymentId){
-            fetch("/api/approve", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId })
-            }).then(() => showToast("تمت موافقة الخادم على الدفع"));
+        onReadyForServerApproval: () => showToast("بانتظار موافقة الخادم..."),
+        onReadyForServerCompletion: () => {
+            if (!state.unlocked.includes(key)) {
+                state.unlocked.push(key);
+                saveState();
+                updateUI();
+            }
+            showToast("تم إكمال الدفع وفتح المحتوى: " + title);
         },
-        onReadyForServerCompletion: function(paymentId, txid){
-            fetch("/api/complete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId, txid })
-            }).then(() => showToast("تم إكمال الدفع بنجاح! 🎉"));
-        },
-        onCancel: function(){ showToast("تم إلغاء عملية الدفع."); },
-        onError: function(){ showToast("حدث خطأ أثناء عملية الدفع."); }
+        onCancel: () => showToast("تم إلغاء الدفع — لم يُفتح المحتوى"),
+        onError: () => showToast("فشل الدفع — لم يُفتح المحتوى")
     });
 }
 
-
-/* ================= AI CHAT ================= */
-
-function startChat(type){ openScreen("chatScreen"); }
-
-async function sendMessage(){
+/* CHAT */
+function startChat() {
+    openScreen("chatScreen");
+    showToast("المواقف المخصصة قريباً — يمكنك الكتابة مباشرة");
+}
+function sendMessage() {
     const input = document.getElementById("messageInput");
     const msg = input.value.trim();
-    if(!msg) return;
+    if (!msg) return;
+    const box = document.getElementById("chatMessages");
 
-    const messages = document.getElementById("chatMessages");
-    messages.innerHTML += `<div class="message user">${msg}</div>`;
+    const userEl = document.createElement("div");
+    userEl.className = "message user";
+    userEl.textContent = msg;
+    box.appendChild(userEl);
+
+    const botEl = document.createElement("div");
+    botEl.className = "message bot";
+    botEl.textContent = "Nice sentence! Try saying: " + msg;
+    box.appendChild(botEl);
+
     input.value = "";
-
-    try {
-        const response = await fetch("/api/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: msg })
-        });
-        const data = await response.json();
-        const reply = data.reply || "Great job! Keep practicing.";
-        messages.innerHTML += `<div class="message bot">${reply}</div>`;
-        speakText(reply);
-    } catch(e) {
-        messages.innerHTML += `<div class="message bot">Awesome sentence! Keep going.</div>`;
-    }
+    box.scrollTop = box.scrollHeight;
 }
 
-
-/* ================= CHALLENGE & SHARE ================= */
-
-function startChallenge(){
-    document.getElementById("challengeQuestion").textContent = dailyContent.challenge;
-    document.getElementById("challengeAnswer").value = "";
-    document.getElementById("challengeModal").classList.add("show");
-}
-
-function closeModal(id){ document.getElementById(id).classList.remove("show"); }
-
-function checkChallenge(){
-    const input = document.getElementById("challengeAnswer").value.trim();
-    if(!input) return showToast("اكتب إجابتك أولاً.");
-
-    appData.xp = Number(appData.xp || 0) + 25;
-    localStorage.setItem("rady_app_data", JSON.stringify(appData));
-    closeModal("challengeModal");
-    updateUI();
-    showToast("إجابة صحيحة! حصلت على 25 XP 🎉");
-}
-
-function openShareModal(){ document.getElementById("shareModal").classList.add("show"); }
-function closeShareModal(){ document.getElementById("shareModal").classList.remove("show"); }
-
-function shareTo(platform){
+/* SHARE & UI */
+function openShareModal() { document.getElementById("shareModal").classList.add("show"); }
+function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+function shareTo(platform) {
     const url = encodeURIComponent(window.location.href);
-    const text = encodeURIComponent("تعلم الإنجليزية مع RadyLingua!");
-
-    if(platform === 'whatsapp') window.open(`https://api.whatsapp.com/send?text=${text}%20${url}`);
-    else if(platform === 'telegram') window.open(`https://t.me/share/url?url=${url}&text=${text}`);
-    else if(platform === 'facebook') window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`);
-    else if(platform === 'x') window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`);
-    else {
-        navigator.clipboard.writeText(window.location.href);
-        showToast("تم نسخ رابط المنصة 📋");
+    const text = encodeURIComponent("RadyLingua");
+    if (platform === "whatsapp") window.open(`https://api.whatsapp.com/send?text=${text}%20${url}`, "_blank");
+    else if (platform === "telegram") window.open(`https://t.me/share/url?url=${url}&text=${text}`, "_blank");
+    else if (platform === "facebook") window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, "_blank");
+    else if (platform === "x") window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
+    else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(() => showToast("تم نسخ الرابط"));
+    } else {
+        showToast("تعذر النسخ تلقائيًا");
     }
-    closeShareModal();
+    closeModal("shareModal");
 }
 
-function showToast(message){
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2500);
+function updateUI() {
+    document.getElementById("xpValue").textContent = state.xp;
+    document.getElementById("achievementXP").textContent = state.xp;
+    document.getElementById("daysValue").textContent = state.streak;
+    document.getElementById("achievementDays").textContent = state.streak;
+    document.getElementById("streakText").textContent = state.streak + " أيام متتالية";
+    document.getElementById("lessonCount").textContent = state.completedLessons.length;
+    document.getElementById("completedLessons").textContent = state.completedLessons.length;
+    const level = Math.max(1, Math.floor(state.xp / 400) + 1);
+    document.getElementById("levelValue").textContent = level;
+    document.getElementById("levelProgress").style.width = Math.max(10, ((state.xp % 400) / 400) * 100) + "%";
+
+    ["guide", "course", "speaking"].forEach(k => {
+        const b = document.getElementById("badge_" + k);
+        if (b) b.style.display = state.unlocked.includes(k) ? "inline-block" : "none";
+    });
+    const listEl = document.getElementById("unlockedList");
+    listEl.textContent = state.unlocked.length ? state.unlocked.join("، ") : "لا يوجد محتوى مفتوح بعد.";
+    renderDailyLesson();
 }
 
-function escapeJS(text){
-    return text.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, '\\"');
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
-
+function escapeAttr(s) { return String(s).replace(/'/g, "&#39;").replace(/"/g, "&quot;"); }
 </script>
-
 </body>
-
 </html>
