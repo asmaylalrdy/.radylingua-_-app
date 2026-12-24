@@ -103,6 +103,7 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 .message{max-width:88%;padding:13px 15px;border-radius:17px;line-height:1.65;white-space:pre-wrap;}
 .bot{background:white;border:1px solid var(--border);align-self:flex-start;}
 .user{background:#2563eb;color:white;align-self:flex-end;}
+.msg-sub{display:block;margin-top:6px;font-size:12px;opacity:.9;border-top:1px dashed rgba(148,163,184,.4);padding-top:5px;}
 .chat-input{position:fixed;bottom:72px;left:0;right:0;background:white;border-top:1px solid var(--border);padding:10px;display:none;z-index:30;}
 .chat-input.active{display:flex;gap:8px;}
 .chat-input input{flex:1;border:1px solid var(--border);border-radius:13px;padding:12px;font-size:16px;outline:none;}
@@ -269,11 +270,14 @@ button:disabled{opacity:.65;cursor:not-allowed;}
             <strong>🤖 المواقف التفاعلية</strong>
             <div class="muted" id="chatTopicLabel">الموقف: زيارة الطبيب</div>
         </div>
-        <button type="button" class="secondary-btn" onclick="resetTopicChat()">مسح الموقف</button>
+        <button type="button" class="secondary-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca;font-weight:bold;" onclick="resetTopicChat()">🗑️ مسح الموقف</button>
     </header>
     <main class="content">
         <div class="card">
-            <h3>اختر موقفًا للتدرب عليه</h3>
+            <div class="row" style="margin-bottom:8px;">
+                <h3 style="margin:0;">اختر موقفًا للتدرب عليه</h3>
+                <button type="button" class="secondary-btn" onclick="resetTopicChat()">مسح الموقف</button>
+            </div>
             <div class="action-grid">
                 <button type="button" class="action blue active-topic" data-topic="doctor" onclick="selectChatTopic('doctor')">🏥<br>زيارة الطبيب</button>
                 <button type="button" class="action green" data-topic="shopping" onclick="selectChatTopic('shopping')">🛍️<br>التسوق</button>
@@ -455,49 +459,30 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 </div>
 
 <script>
-const STORAGE_KEY="rady_state_v6";
+const STORAGE_KEY="rady_state_v7";
 let state=loadState(),currentUser=null,piReady=false,currentLevel="beginner",lessonIndex=1,currentTopic="doctor",selectedChallenge=[];
 const challengeTarget=["I","want","to","learn","English"];
 
 const topicsData={
-  doctor:{
-    label:"زيارة الطبيب",
-    intro:"🏥 الطبيب: أهلاً، ما الأعراض التي تشعر بها؟\nDoctor: Hello, what symptoms do you have?",
-    steps:[
-      {en:"Doctor: I see. How long have you felt this way?",ar:"الطبيب: أفهمك. منذ متى تشعر بهذا؟"},
-      {en:"Doctor: Let me check your temperature. Do you have a headache too?",ar:"الطبيب: دعني أقس حرارتك. هل تعاني من صداع أيضًا؟"},
-      {en:"Doctor: Take this medicine twice a day and drink plenty of water.",ar:"الطبيب: خذ هذا الدواء مرتين يوميًا واشرب الكثير من الماء."}
-    ]
-  },
-  shopping:{
-    label:"التسوق",
-    intro:"🛍️ البائع: أهلاً بك! هل تبحث عن شيء معين؟\nClerk: Welcome! Are you looking for something?",
-    steps:[
-      {en:"Clerk: This item is 15 dollars. Would you like to try it?",ar:"البائع: سعر هذا المنتج 15 دولارًا. هل تود تجربته؟"},
-      {en:"Clerk: We have a 20% discount today.",ar:"البائع: لدينا خصم 20% اليوم."},
-      {en:"Clerk: Would you like to pay by card or cash?",ar:"البائع: هل تفضل الدفع بالبطاقة أم نقدًا؟"}
-    ]
-  },
-  hotel:{
-    label:"الفندق والسفر",
-    intro:"🏨 الاستقبال: مساء الخير، هل لديك حجز؟\nReception: Good evening, do you have a reservation?",
-    steps:[
-      {en:"Reception: Your room is ready on the third floor.",ar:"الاستقبال: غرفتك جاهزة في الطابق الثالث."},
-      {en:"Reception: Breakfast is served from 7 to 10 AM.",ar:"الاستقبال: يُقدم الإفطار من 7 إلى 10 صباحًا."},
-      {en:"Reception: Do you need a taxi to the airport?",ar:"الاستقبال: هل تحتاج سيارة أجرة إلى المطار؟"}
-    ]
-  },
-  job:{
-    label:"مقابلة عمل",
-    intro:"💼 المحاور: حدثني قليلًا عن نفسك.\nInterviewer: Tell me about yourself.",
-    steps:[
-      {en:"Interviewer: What is your biggest strength?",ar:"المحاور: ما أبرز نقاط قوتك؟"},
-      {en:"Interviewer: How do you handle tight deadlines?",ar:"المحاور: كيف تتعامل مع المواعيد النهائية الضيقة؟"},
-      {en:"Interviewer: Thank you! We will contact you soon.",ar:"المحاور: شكرًا لك! سنتواصل معك قريبًا."}
-    ]
-  }
+  doctor:{label:"زيارة الطبيب",role:"الطبيب",enRole:"Doctor",intro:"🏥 الطبيب: أهلاً، ما الأعراض التي تشعر بها؟\nDoctor: Hello, what symptoms do you have?"},
+  shopping:{label:"التسوق",role:"البائع",enRole:"Clerk",intro:"🛍️ البائع: أهلاً بك! هل تبحث عن شيء معين؟\nClerk: Welcome! Are you looking for something?"},
+  hotel:{label:"الفندق والسفر",role:"الاستقبال",enRole:"Reception",intro:"🏨 الاستقبال: مساء الخير، هل لديك حجز؟\nReception: Good evening, do you have a reservation?"},
+  job:{label:"مقابلة عمل",role:"المحاور",enRole:"Interviewer",intro:"💼 المحاور: حدثني قليلًا عن نفسك.\nInterviewer: Tell me about yourself."}
 };
 const topicThreads={doctor:[],shopping:[],hotel:[],job:[]};
+
+const phraseDictionary=[
+  {ar:"أبحث عن ملابس شتاء",en:"I am looking for winter clothes."},
+  {ar:"كم مقاسه",en:"What size is it?"},
+  {ar:"بكم السعر",en:"How much is it?"},
+  {ar:"أشعر بصداع",en:"I have a headache."},
+  {ar:"أشعر بحمى",en:"I have a fever."},
+  {ar:"منذ ثلاثة أيام",en:"For three days."},
+  {ar:"نعم أعاني من صداع",en:"Yes, I also have a headache."},
+  {ar:"شكرا لك",en:"Thank you very much."},
+  {ar:"لدي حجز",en:"I have a reservation."},
+  {ar:"أين الغرفة",en:"Where is my room?"}
+];
 
 const wordBanks={
   beginner:[
@@ -508,7 +493,9 @@ const wordBanks={
     {en:"Help",ar:"مساعدة",ex:"Please help me.",exAr:"من فضلك ساعدني."},
     {en:"Friend",ar:"صديق",ex:"He is my friend.",exAr:"هو صديقي."},
     {en:"School",ar:"مدرسة",ex:"I go to school.",exAr:"أذهب إلى المدرسة."},
-    {en:"Food",ar:"طعام",ex:"The food is good.",exAr:"الطعام جيد."}
+    {en:"Food",ar:"طعام",ex:"The food is good.",exAr:"الطعام جيد."},
+    {en:"Door",ar:"باب",ex:"Close the door.",exAr:"أغلق الباب."},
+    {en:"Time",ar:"وقت",ex:"What time is it?",exAr:"كم الساعة؟"}
   ],
   intermediate:[
     {en:"Ticket",ar:"تذكرة",ex:"Where is my ticket?",exAr:"أين تذكرتي؟"},
@@ -516,13 +503,16 @@ const wordBanks={
     {en:"Address",ar:"عنوان",ex:"Write your address.",exAr:"اكتب عنوانك."},
     {en:"Schedule",ar:"جدول",ex:"Check the schedule.",exAr:"راجع الجدول."},
     {en:"Weather",ar:"طقس",ex:"The weather is nice.",exAr:"الطقس لطيف."},
-    {en:"Station",ar:"محطة",ex:"Where is the train station?",exAr:"أين محطة القطار؟"}
+    {en:"Station",ar:"محطة",ex:"Where is the train station?",exAr:"أين محطة القطار؟"},
+    {en:"Discount",ar:"خصم",ex:"Is there a discount?",exAr:"هل يوجد خصم؟"},
+    {en:"Receipt",ar:"إيصال",ex:"Can I have a receipt?",exAr:"هل يمكنني أخذ إيصال؟"}
   ],
   advanced:[
     {en:"Agreement",ar:"اتفاق",ex:"We signed the agreement.",exAr:"وقعنا الاتفاق."},
     {en:"Proposal",ar:"مقترح",ex:"Review the proposal.",exAr:"راجع المقترح."},
     {en:"Negotiation",ar:"تفاوض",ex:"Negotiation starts now.",exAr:"يبدأ التفاوض الآن."},
-    {en:"Strategy",ar:"استراتيجية",ex:"We need a clear strategy.",exAr:"نحتاج استراتيجية واضحة."}
+    {en:"Strategy",ar:"استراتيجية",ex:"We need a clear strategy.",exAr:"نحتاج استراتيجية واضحة."},
+    {en:"Deadline",ar:"موعد نهائي",ex:"We met the deadline.",exAr:"التزمنا بالموعد النهائي."}
   ]
 };
 
@@ -533,32 +523,34 @@ function selectLanguage(lang,silent){state.lang=lang==="en"?"en":"ar";saveState(
 function loginWithPi(){if(!window.Pi||!piReady){showToast("Pi SDK غير متاح — يمكنك المتابعة كضيف");return;}window.Pi.authenticate(["username","payments"],onIncompletePaymentFound).then(a=>{currentUser=a&&a.user||{username:"PiUser"};startApp(currentUser.username);}).catch(()=>showToast("فشلت مصادقة Pi"));}
 function startApp(u){document.getElementById("welcomeScreen").classList.remove("active");document.getElementById("mainApp").style.display="block";document.getElementById("bottomNav").classList.add("active");document.getElementById("welcomeUser").textContent="أهلاً بك "+u+" 👋";updateUI();openScreen("homeScreen");}
 function showWelcome(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("mainApp").style.display="none";document.getElementById("bottomNav").classList.remove("active");document.getElementById("chatInput").classList.remove("active");document.getElementById("welcomeScreen").classList.add("active");}
-function openScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const t=document.getElementById(id);if(t)t.classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));document.getElementById("chatInput").classList.toggle("active",id==="chatScreen");if(id==="lessonsScreen")renderLesson();window.scrollTo({top:0,behavior:"smooth"});}
+function openScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const t=document.getElementById(id);if(t)t.classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));document.getElementById("chatInput").classList.toggle("active",id==="chatScreen");if(id==="lessonsScreen")renderLesson();if(id==="chatScreen")renderChatThread();window.scrollTo({top:0,behavior:"smooth"});}
 function reloadApp(){window.location.reload();}
 
 function setLevel(lvl){currentLevel=lvl;lessonIndex=1;document.querySelectorAll(".level-tab").forEach(t=>t.classList.toggle("active",t.dataset.level===lvl));renderLesson();}
 function changeLessonIndex(d){lessonIndex=Math.max(1,lessonIndex+d);renderLesson();}
 function buildLesson(level,idx){
   const bank=wordBanks[level]||wordBanks.beginner;
-  const count=Math.min(5,bank.length);
+  const count=Math.min(4,bank.length);
   const start=((idx-1)*count)%bank.length;
   const items=[];
   for(let i=0;i<count;i++){
     const base=bank[(start+i)%bank.length];
-    const extra=idx>1?` (${idx})`:'';
-    items.push({en:base.en,ar:base.ar+extra,ex:base.ex,exAr:base.exAr});
+    const exVariant=idx%2===0?base.ex.replace(/\./," today."):base.ex;
+    const exArVariant=idx%2===0?base.exAr.replace(/\.$/," اليوم."):base.exAr;
+    items.push({en:base.en,ar:base.ar,ex:exVariant,exAr:exArVariant});
   }
-  const target=items[0];
-  const opts=[target.ar,bank[(start+1)%bank.length].ar,bank[(start+2)%bank.length].ar].filter((v,i,a)=>a.indexOf(v)===i);
+  const target=items[(idx-1)%items.length];
+  const distractors=bank.filter(x=>x.ar!==target.ar).slice(0,2).map(x=>x.ar);
+  const options=[target.ar,...distractors];
   const key=`${level}_${idx}`;
-  return {key,idx,level,title:`الدرس ${idx} (${level==="beginner"?"مبتدئ":level==="intermediate"?"متوسط":"متقدم"})`,xp:40+(idx%3)*15,items,quiz:{q:`ما معنى كلمة ${target.en}؟`,options:opts,answer:target.ar}};
+  return {key,idx,level,title:`الدرس ${idx} (${level==="beginner"?"مبتدئ":level==="intermediate"?"متوسط":"متقدم"})`,xp:40+(idx%3)*15,items,quiz:{q:`ما معنى كلمة ${target.en}؟`,options,answer:target.ar}};
 }
 function renderLesson(){
   const l=buildLesson(currentLevel,lessonIndex);
   const done=state.completedKeys.includes(l.key);
   document.getElementById("lessonPagerLabel").textContent=l.title;
   const c=document.getElementById("lessonsContainer");
-  c.innerHTML=`<div class="lesson"><div class="row"><div class="lesson-number">${l.idx}</div><div style="flex:1;"><h3>${l.title}</h3><div class="lesson-meta">+${l.xp} XP • غير محدود</div></div></div>${l.items.map(it=>`<div class="word-row"><strong>${it.en}</strong> — ${it.ar}<br><span>${it.ex}</span><br><span class="muted">الترجمة: ${it.exAr}</span><br><button type="button" class="speak-btn" onclick="speakText('${esc(it.en)}')">🔊 كلمة</button><button type="button" class="speak-btn" onclick="speakText('${esc(it.ex)}')">🔊 جملة</button></div>`).join("")}<div class="quiz-box"><strong>${l.quiz.q}</strong>${l.quiz.options.map(o=>`<button type="button" class="quiz-opt" data-o="${esc(o)}">${o}</button>`).join("")}<div class="muted">${done?"✓ مكتمل":""}</div></div></div>`;
+  c.innerHTML=`<div class="lesson"><div class="row"><div class="lesson-number">${l.idx}</div><div style="flex:1;"><h3>${l.title}</h3><div class="lesson-meta">+${l.xp} XP • متجدد</div></div></div>${l.items.map(it=>`<div class="word-row"><strong>${it.en}</strong> — ${it.ar}<br><span>${it.ex}</span><br><span class="muted">الترجمة: ${it.exAr}</span><br><button type="button" class="speak-btn" onclick="speakText('${esc(it.en)}')">🔊 كلمة</button><button type="button" class="speak-btn" onclick="speakText('${esc(it.ex)}')">🔊 جملة</button></div>`).join("")}<div class="quiz-box"><strong>${l.quiz.q}</strong>${l.quiz.options.map(o=>`<button type="button" class="quiz-opt" data-o="${esc(o)}">${o}</button>`).join("")}<div class="muted">${done?"✓ مكتمل":""}</div></div></div>`;
   c.querySelectorAll(".quiz-opt").forEach(b=>b.onclick=()=>{if(b.dataset.o!==l.quiz.answer){showToast("حاول مرة أخرى");return;}if(!state.completedKeys.includes(l.key)){state.completedKeys.push(l.key);state.xp+=l.xp;saveState();updateUI();showToast("+"+l.xp+" XP");}renderLesson();});
 }
 function renderDailyLesson(){
@@ -573,6 +565,68 @@ function startChallenge(){resetChallengeWords();document.getElementById("challen
 function resetChallengeWords(){selectedChallenge=[];const bank=document.getElementById("wordBank");bank.innerHTML="";["English","want","I","learn","to"].forEach(w=>{const b=document.createElement("button");b.type="button";b.className="word-chip";b.textContent=w;b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");selectedChallenge.push(w);document.getElementById("selectedWords").textContent=selectedChallenge.join(" ");};bank.appendChild(b);});document.getElementById("selectedWords").textContent="";}
 function checkChallenge(){if(selectedChallenge.join(" ")!==challengeTarget.join(" ")){showToast("الترتيب غير صحيح");return;}const td=new Date().toISOString().slice(0,10);if(state.lastChallengeDay!==td){state.streak++;state.lastChallengeDay=td;state.xp+=25;saveState();updateUI();showToast("+25 XP");}closeModal("challengeModal");}
 
+function translateUserInput(msg){
+  const clean=msg.replace(/[?.!،]/g,"").trim();
+  const low=clean.toLowerCase();
+  const hit=phraseDictionary.find(p=>clean.includes(p.ar)||low.includes(p.en.toLowerCase().replace(/\./g,"")));
+  if(hit)return `EN: ${hit.en}`;
+  if(/[أ-ي]/.test(clean))return "ترجمة مقترحة: Please help me with this.";
+  return "الترجمة: أحتاج إلى مساعدة في هذا.";
+}
+
+function buildTopicReply(topic,msg){
+  const meta=topicsData[topic]||topicsData.doctor;
+  const low=msg.toLowerCase();
+
+  if(msg.includes("شكر")||low.includes("thank")){
+    return `✅ ${meta.role}: على الرحب والسعة! أتمنى لك يومًا سعيدًا.\n${meta.enRole}: You are very welcome! Have a great day.`;
+  }
+
+  if(topic==="doctor"){
+    if(msg.includes("مقاس")||msg.includes("ملابس")||msg.includes("سعر")){
+      return "✅ الطبيب: يبدو أنك تقصد موقف التسوق! يمكنك الانتقال إلى زر «التسوق» بالأعلى.\nDoctor: It sounds like you mean Shopping!";
+    }
+    if(msg.includes("صداع")||low.includes("headache")){
+      return "✅ الطبيب: هل الصداع مستمر أم يأتي على فترات؟\nDoctor: Is the headache constant or does it come and go?";
+    }
+    if(msg.includes("حمى")||low.includes("fever")){
+      return "✅ الطبيب: سأصف لك خافض حرارة. منذ متى بدأت؟\nDoctor: I will prescribe a fever reducer. When did it start?";
+    }
+    if(msg.includes("أيام")||msg.includes("يوم")||/\d+/.test(msg)){
+      return "✅ الطبيب: شكرًا للتوضيح. هل تعاني من غثيان أو دوخة؟\nDoctor: Thanks for clarifying. Do you have nausea or dizziness?";
+    }
+    return "✅ الطبيب: هل يمكنك وصف الألم أكثر؟\nDoctor: Can you describe the pain more?";
+  }
+
+  if(topic==="shopping"){
+    if(msg.includes("مقاس")||low.includes("size")){
+      return "✅ البائع: متوفر لدينا مقاسات S و M و L و XL.\nClerk: We have sizes S, M, L, and XL.";
+    }
+    if(msg.includes("شتاء")||msg.includes("معطف")||msg.includes("ملابس")||low.includes("winter")||low.includes("coat")){
+      return "✅ البائع: لدينا معاطف شتوية دافئة بأسعار مناسبة. أي لون تفضل؟\nClerk: We have warm winter coats. What color do you prefer?";
+    }
+    if(msg.includes("سعر")||msg.includes("بكم")||low.includes("price")||low.includes("cost")){
+      return "✅ البائع: سعر هذا المنتج 15 دولارًا، وعليه خصم 20% اليوم.\nClerk: It is $15 with a 20% discount today.";
+    }
+    return "✅ البائع: هل تود تجربة قطعة أخرى أم الدفع الآن؟\nClerk: Would you like to try another piece or pay now?";
+  }
+
+  if(topic==="hotel"){
+    if(msg.includes("حجز")||low.includes("reservation")||low.includes("book")){
+      return "✅ الاستقبال: نعم، حجزك مؤكد لليلتين. هل تفضل غرفة مطلة؟\nReception: Yes, your booking is confirmed for two nights.";
+    }
+    if(msg.includes("غرف")||msg.includes("مفتاح")||low.includes("room")){
+      return "✅ الاستقبال: غرفتك في الطابق الثالث، والواي فاي مجاني.\nReception: Your room is on the third floor with free Wi-Fi.";
+    }
+    return "✅ الاستقبال: هل تحتاج مساعدة في حمل الحقائب؟\nReception: Do you need help with your luggage?";
+  }
+
+  if(msg.includes("خبر")||msg.includes("عمل")||low.includes("experience")){
+    return "✅ المحاور: ممتاز! ما التقنيات أو المهارات التي تتقنها؟\nInterviewer: Great! What skills are you strongest in?";
+  }
+  return "✅ المحاور: كيف تتعامل مع ضغط العمل؟\nInterviewer: How do you handle pressure at work?";
+}
+
 function selectChatTopic(topic,silent){
   currentTopic=topicsData[topic]?topic:"doctor";
   document.querySelectorAll("[data-topic]").forEach(b=>b.classList.toggle("active-topic",b.dataset.topic===currentTopic));
@@ -581,22 +635,35 @@ function selectChatTopic(topic,silent){
   renderChatThread();
   if(!silent)showToast("تم الانتقال إلى "+topicsData[currentTopic].label);
 }
-function resetTopicChat(){topicThreads[currentTopic]=[{role:"bot",text:topicsData[currentTopic].intro}];renderChatThread();}
-function buildTopicReply(topic,msg){
-  const t=topicsData[topic]||topicsData.doctor;
-  const userTurns=topicThreads[topic].filter(m=>m.role==="user").length;
-  const low=msg.toLowerCase();
-  if(topic==="doctor"&&(low.includes("fever")||msg.includes("حمى"))){
-    return "✅ الترجمة: حرارة مرتفعة! منذ متى بدأت؟\nDoctor: A fever can be tricky. When did it start?";
-  }
-  if(topic==="shopping"&&(low.includes("price")||low.includes("cost")||msg.includes("سعر")||msg.includes("بكم"))){
-    return "✅ الترجمة: السعر 10 دولارات فقط اليوم.\nClerk: It costs $10 today.";
-  }
-  const step=t.steps[(userTurns-1)%t.steps.length];
-  return `✅ ${step.ar}\n${step.en}`;
+function resetTopicChat(){
+  topicThreads[currentTopic]=[{role:"bot",text:topicsData[currentTopic].intro}];
+  renderChatThread();
+  showToast("تم مسح سجل الموقف");
 }
-function renderChatThread(){const box=document.getElementById("chatMessages");box.innerHTML="";topicThreads[currentTopic].forEach(m=>{const d=document.createElement("div");d.className="message "+m.role;d.textContent=m.text;box.appendChild(d);});}
-function sendMessage(){const inp=document.getElementById("messageInput"),msg=inp.value.trim();if(!msg)return;topicThreads[currentTopic].push({role:"user",text:msg});const reply=buildTopicReply(currentTopic,msg);topicThreads[currentTopic].push({role:"bot",text:reply});inp.value="";renderChatThread();}
+function renderChatThread(){
+  const box=document.getElementById("chatMessages");
+  box.innerHTML="";
+  topicThreads[currentTopic].forEach(m=>{
+    const d=document.createElement("div");
+    d.className="message "+m.role;
+    d.textContent=m.text;
+    if(m.sub){
+      const s=document.createElement("span");
+      s.className="msg-sub";
+      s.textContent=m.sub;
+      d.appendChild(s);
+    }
+    box.appendChild(d);
+  });
+}
+function sendMessage(){
+  const inp=document.getElementById("messageInput"),msg=inp.value.trim();
+  if(!msg)return;
+  topicThreads[currentTopic].push({role:"user",text:msg,sub:translateUserInput(msg)});
+  topicThreads[currentTopic].push({role:"bot",text:buildTopicReply(currentTopic,msg)});
+  inp.value="";
+  renderChatThread();
+}
 
 function onIncompletePaymentFound(p){if(p&&p.identifier)fetch("/api/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:p.identifier,txid:p.transaction&&p.transaction.txid})}).catch(()=>{});}
 function buyProduct(key,title,price){if(!window.Pi||!piReady){showToast("الدفع داخل Pi Browser فقط");return;}if(!currentUser){showToast("سجّل دخولك عبر Pi أولاً");return;}window.Pi.createPayment({amount:price,memo:"RadyLingua Test - "+title,metadata:{item:key}},{onReadyForServerApproval:paymentId=>fetch("/api/approve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId})}).then(r=>{if(!r.ok)throw 0;showToast("تمت الموافقة");}).catch(()=>showToast("فشل /api/approve")),onReadyForServerCompletion:(paymentId,txid)=>fetch("/api/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId,txid})}).then(r=>{if(!r.ok)throw 0;if(!state.unlocked.includes(key)){state.unlocked.push(key);saveState();updateUI();}showToast("تم فتح "+title);}).catch(()=>showToast("فشل /api/complete")),onCancel:()=>showToast("تم إلغاء الدفع"),onError:()=>showToast("فشل الدفع")});}
