@@ -40,10 +40,9 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 .lang-btn-option.en{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd;}
 .lang-btn-option.selected{outline:3px solid var(--primary);}
 .auth-box{width:100%;max-width:350px;display:flex;flex-direction:column;gap:12px;}
-.auth-btn-item{width:100%;padding:14px;border-radius:14px;border:1px solid var(--border);background:white;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.04);}
-.auth-btn-item.pi{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:white;border:none;box-shadow:0 6px 18px rgba(124,58,237,0.3);}
-.primary-btn{border:0;color:white;background:linear-gradient(135deg,var(--primary),var(--primary2));padding:15px 28px;border-radius:14px;font-size:17px;font-weight:bold;width:100%;max-width:350px;margin-top:10px;box-shadow:0 8px 20px rgba(37,99,235,.2);}
-.secondary-btn{border:1px solid var(--border);background:white;color:var(--text);padding:9px 15px;border-radius:13px;font-size:14px;display:inline-flex;align-items:center;gap:6px;}
+.auth-btn-item{width:100%;padding:14px;border-radius:14px;border:none;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:white;box-shadow:0 6px 18px rgba(124,58,237,0.3);}
+.primary-btn{border:0;color:white;background:linear-gradient(135deg,var(--primary),var(--primary2));padding:14px 24px;border-radius:14px;font-size:16px;font-weight:bold;width:100%;max-width:350px;margin-top:8px;box-shadow:0 8px 20px rgba(37,99,235,.2);}
+.secondary-btn{border:1px solid var(--border);background:white;color:var(--text);padding:9px 14px;border-radius:13px;font-size:14px;display:inline-flex;align-items:center;gap:6px;}
 
 /* HEADER & CONTENT */
 .topbar{background:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
@@ -57,8 +56,9 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 /* CARDS */
 .card{background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 20px rgba(15,23,42,.06);border:1px solid #edf0f5;}
 .gradient-card{color:white;border:0;background:linear-gradient(135deg,#f97316,#ef4444);}
+.purple-card{color:white;border:0;background:linear-gradient(135deg,#9333ea,#ec4899);}
 .card-title{font-size:20px;font-weight:bold;margin-bottom:10px;}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
 .stat{background:white;border-radius:16px;padding:14px 8px;text-align:center;border:1px solid var(--border);}
 .stat strong{display:block;font-size:20px;}
@@ -73,7 +73,7 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 .action.purple{background:#f3e8ff;color:#7e22ce;}
 .action.active-topic{outline:3px solid var(--primary);}
 
-/* LEVELS & LESSONS */
+/* LESSONS */
 .level-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:10px 0;}
 .level-tab{border:1px solid var(--border);background:white;color:var(--text);padding:9px 14px;border-radius:12px;font-weight:bold;white-space:nowrap;}
 .level-tab.active{background:var(--primary);color:white;border-color:var(--primary);}
@@ -84,11 +84,11 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 .lesson-btn{border:0;background:#111827;color:white;padding:11px 17px;border-radius:11px;margin-top:12px;width:100%;font-weight:bold;}
 .lesson-btn.completed{background:#16a34a;}
 .speak-btn{border:1px solid #bfdbfe;background:#eff6ff;color:#2563eb;padding:7px 12px;border-radius:10px;margin-top:6px;margin-inline-end:6px;}
-.word-row{padding:8px 0;border-bottom:1px dashed #e5e7eb;}
+.word-row{padding:10px 0;border-bottom:1px dashed #e5e7eb;}
 .quiz-box{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:12px;}
 .quiz-opt{display:block;width:100%;text-align:start;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:white;}
 
-/* DAILY */
+/* DAILY & CHALLENGE */
 .daily-word{background:#eff6ff;border-radius:18px;padding:18px;text-align:center;margin-top:12px;}
 .daily-word .english{font-size:30px;font-weight:bold;color:#2563eb;}
 .daily-word .arabic{margin-top:8px;font-size:18px;color:var(--muted);}
@@ -97,11 +97,11 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 .challenge button{background:white;color:#7c3aed;border:0;border-radius:12px;padding:12px 20px;font-weight:bold;}
 .word-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;}
 .word-chip{padding:8px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;font-weight:bold;}
-.word-chip.used{opacity:.4;}
+.word-chip.used{opacity:.35;}
 
 /* CHAT */
-.chat-box{display:flex;flex-direction:column;gap:12px;padding-bottom:90px;}
-.message{max-width:85%;padding:13px 15px;border-radius:17px;line-height:1.6;white-space:pre-wrap;}
+.chat-box{display:flex;flex-direction:column;gap:12px;padding-bottom:92px;}
+.message{max-width:88%;padding:13px 15px;border-radius:17px;line-height:1.65;white-space:pre-wrap;}
 .bot{background:white;border:1px solid var(--border);align-self:flex-start;}
 .user{background:#2563eb;color:white;align-self:flex-end;}
 .chat-input{position:fixed;bottom:72px;left:0;right:0;background:white;border-top:1px solid var(--border);padding:10px;display:none;z-index:30;}
@@ -153,9 +153,7 @@ button:disabled{opacity:.65;cursor:not-allowed;}
             <button type="button" id="langEnBtn" class="lang-btn-option en" onclick="selectLanguage('en')">🇺🇸 English</button>
         </div>
         <div class="auth-box">
-            <button type="button" class="auth-btn-item pi" onclick="loginWithPi()">⚡ Sign-in with Pi Network</button>
-            <button type="button" class="auth-btn-item" onclick="guestComingSoon('Google')">🌐 Google — قريباً</button>
-            <button type="button" class="auth-btn-item" onclick="guestComingSoon('Apple')">🍎 Apple — قريباً</button>
+            <button type="button" class="auth-btn-item" onclick="loginWithPi()">⚡ Sign-in with Pi Network</button>
             <button type="button" class="primary-btn" onclick="startApp('Guest')">متابعة كضيف / Continue as Guest</button>
         </div>
     </div>
@@ -182,13 +180,13 @@ button:disabled{opacity:.65;cursor:not-allowed;}
     <main class="content">
         <div class="greeting">
             <h2 id="homeGreeting">مرحباً بك في رضي لينجوا 👋</h2>
-            <div class="muted" id="homeSub">واصل رحلة تعلم الإنجليزية</div>
+            <div class="muted">واصل رحلة تعلم الإنجليزية</div>
         </div>
 
         <div class="card gradient-card">
             <div class="row">
                 <div>
-                    <div style="font-size:15px;" id="levelLabel">المستوى</div>
+                    <div style="font-size:15px;">المستوى</div>
                     <div id="levelValue" style="font-size:34px;font-weight:bold;">1</div>
                 </div>
                 <div style="font-size:48px;">🔥</div>
@@ -197,40 +195,40 @@ button:disabled{opacity:.65;cursor:not-allowed;}
             <div class="progress" style="background:rgba(255,255,255,.35);">
                 <div id="levelProgress" class="progress-fill" style="width:10%;background:white;"></div>
             </div>
-            <small id="keepGoingText">استمر! أنت تبلي بلاءً حسناً. 🌟</small>
+            <small>استمر! أنت تبلي بلاءً حسناً. 🌟</small>
         </div>
 
         <div class="stats">
             <div class="stat"><strong id="xpValue">0</strong><span>XP</span></div>
-            <div class="stat"><strong id="daysValue">0</strong><span id="daysLabel">أيام</span></div>
-            <div class="stat"><strong id="lessonCount">0</strong><span id="lessonsLabel">دروس</span></div>
+            <div class="stat"><strong id="daysValue">0</strong><span>أيام</span></div>
+            <div class="stat"><strong id="lessonCount">0</strong><span>دروس مكتملة</span></div>
         </div>
 
         <div class="challenge">
-            <div style="font-size:14px;" id="challengeBadge">⚡ تحدي اليوم (ترتيب كلمات)</div>
-            <h2 id="challengeTitle">رتّب الجملة الإنجليزية</h2>
-            <p id="dailyChallengeSentence" style="font-size:16px;">English / want / I / learn / to</p>
-            <button type="button" onclick="startChallenge()" id="startChallengeBtn">ابدأ التحدي</button>
+            <div style="font-size:14px;">⚡ تحدي اليوم (بالعربية لتفهمه)</div>
+            <h2>أريد أن أتعلم الإنجليزية</h2>
+            <button type="button" onclick="startChallenge()">ابدأ التحدي</button>
         </div>
 
         <div class="card">
-            <div class="card-title" id="wordOfDayTitle">🧠 كلمة اليوم</div>
+            <div class="card-title">🧠 كلمة اليوم</div>
             <div class="daily-word">
-                <div id="dailyWordEnglish" class="english">improve</div>
-                <div id="dailyWordArabic" class="arabic">يتحسن / يطوّر</div>
+                <div class="english">improve</div>
+                <div class="arabic">يتحسن / يطوّر</div>
                 <button type="button" class="speak-btn" onclick="speakText('improve')">🔊 استمع للنطق</button>
             </div>
-            <div id="dailyExample" class="example-box">
-                I want to improve my English.
-                <br><button type="button" class="speak-btn" onclick="speakText('I want to improve my English.')">🔊 نطق الجملة</button>
+            <div class="example-box">
+                I want to improve my English.<br>
+                <span class="muted">الترجمة: أريد أن أطور لغتي الإنجليزية.</span><br>
+                <button type="button" class="speak-btn" onclick="speakText('I want to improve my English.')">🔊 نطق الجملة</button>
             </div>
         </div>
 
         <div class="action-grid">
-            <button type="button" class="action blue" onclick="openScreen('lessonsScreen')">📚<br><span>متابعة الدروس</span></button>
-            <button type="button" class="action green" onclick="openScreen('chatScreen')">🤖<br>AI Chat</button>
-            <button type="button" class="action orange" onclick="openScreen('achievementsScreen')">🏆<br><span>إنجازاتي</span></button>
-            <button type="button" class="action purple" onclick="openScreen('storeScreen')">🛒<br><span>متجر RadyLingua</span></button>
+            <button type="button" class="action blue" onclick="openScreen('lessonsScreen')">📚<br>دروس غير محدودة</button>
+            <button type="button" class="action green" onclick="openScreen('chatScreen')">🤖<br>المواقف التفاعلية</button>
+            <button type="button" class="action orange" onclick="openScreen('achievementsScreen')">🏆<br>إنجازاتي</button>
+            <button type="button" class="action purple" onclick="openScreen('storeScreen')">🛒<br>متجر الاختبار</button>
         </div>
 
         <div class="card">
@@ -246,21 +244,20 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 <!-- LESSONS -->
 <section id="lessonsScreen" class="screen">
     <header class="topbar">
-        <strong>📚 الدروس</strong>
+        <strong>📚 الدروس (غير محدودة)</strong>
         <button type="button" class="secondary-btn" onclick="openScreen('homeScreen')">الرئيسية</button>
     </header>
     <main class="content">
-        <h2>مسار التعلم</h2>
+        <h2>مسار التعلم حسب الاستيعاب</h2>
         <div class="level-tabs">
-            <button type="button" class="level-tab active" data-level="all" onclick="setLevelFilter('all')">الكل</button>
-            <button type="button" class="level-tab" data-level="beginner" onclick="setLevelFilter('beginner')">مبتدئ</button>
-            <button type="button" class="level-tab" data-level="intermediate" onclick="setLevelFilter('intermediate')">متوسط</button>
-            <button type="button" class="level-tab" data-level="advanced" onclick="setLevelFilter('advanced')">متقدم</button>
+            <button type="button" class="level-tab active" data-level="beginner" onclick="setLevel('beginner')">مبتدئ</button>
+            <button type="button" class="level-tab" data-level="intermediate" onclick="setLevel('intermediate')">متوسط</button>
+            <button type="button" class="level-tab" data-level="advanced" onclick="setLevel('advanced')">متقدم</button>
         </div>
-        <div class="card">
-            <strong id="courseProgressLabel">تقدم المسار</strong>
-            <div class="progress"><div id="courseProgress" class="progress-fill" style="width:0%;"></div></div>
-            <span id="courseProgressText" class="muted">0% مكتمل</span>
+        <div class="row" style="margin-bottom:10px;">
+            <button type="button" class="secondary-btn" onclick="changeLessonIndex(-1)">⬅ السابق</button>
+            <strong id="lessonPagerLabel">الدرس 1</strong>
+            <button type="button" class="secondary-btn" onclick="changeLessonIndex(1)">التالي ➡</button>
         </div>
         <div id="lessonsContainer"></div>
     </main>
@@ -270,23 +267,22 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 <section id="chatScreen" class="screen">
     <header class="topbar">
         <div>
-            <strong>🤖 AI Chat</strong>
-            <div class="muted" id="chatTopicLabel">الموقف الحالي: محادثة عامة</div>
+            <strong>🤖 المواقف التفاعلية</strong>
+            <div class="muted" id="chatTopicLabel">الموقف: زيارة الطبيب</div>
         </div>
+        <button type="button" class="secondary-btn" onclick="resetTopicChat()">مسح الموقف</button>
     </header>
     <main class="content">
         <div class="card">
             <h3>اختر موقفًا للتدرب عليه</h3>
             <div class="action-grid">
-                <button type="button" class="action blue" data-topic="doctor" onclick="selectChatTopic('doctor')">🏥<br>زيارة الطبيب</button>
+                <button type="button" class="action blue active-topic" data-topic="doctor" onclick="selectChatTopic('doctor')">🏥<br>زيارة الطبيب</button>
                 <button type="button" class="action green" data-topic="shopping" onclick="selectChatTopic('shopping')">🛍️<br>التسوق</button>
                 <button type="button" class="action orange" data-topic="hotel" onclick="selectChatTopic('hotel')">🏨<br>الفندق والسفر</button>
                 <button type="button" class="action purple" data-topic="job" onclick="selectChatTopic('job')">💼<br>مقابلة عمل</button>
             </div>
         </div>
-        <div id="chatMessages" class="chat-box">
-            <div class="message bot">👋 مرحباً! اختر موقفًا بالأعلى أو اكتب جملة بالإنجليزية للبدء.</div>
-        </div>
+        <div id="chatMessages" class="chat-box"></div>
     </main>
 </section>
 
@@ -303,6 +299,15 @@ button:disabled{opacity:.65;cursor:not-allowed;}
             </div>
         </div>
         <div class="card">
+            <h3>الشارات</h3>
+            <div class="action-grid">
+                <div class="action orange">🔥<br>بداية قوية</div>
+                <div class="action blue">📚<br>محب التعلم</div>
+                <div class="action green">🗣️<br>متحدث</div>
+                <div class="action purple">⭐<br>1000 XP</div>
+            </div>
+        </div>
+        <div class="card">
             <h3>المحتوى المفتوح بعد الدفع</h3>
             <div id="unlockedList" class="muted">لا يوجد محتوى مفتوح بعد.</div>
         </div>
@@ -314,10 +319,16 @@ button:disabled{opacity:.65;cursor:not-allowed;}
     <header class="topbar">
         <div>
             <strong>🛒 متجر RadyLingua</strong>
-            <div class="muted">أسعار اختبارية أقل من 1 π — يُفتح المحتوى بعد اكتمال الدفع</div>
+            <div class="muted">أسعار اختبارية أقل من 1 π</div>
         </div>
     </header>
     <main class="content">
+        <div class="card purple-card">
+            <h2>RadyLingua Premium</h2>
+            <p>افتح محتوى تعليميًا متقدمًا وميزات إضافية.</p>
+            <strong style="font-size:25px;">0.25 π</strong>
+        </div>
+
         <div class="product">
             <div class="row">
                 <div class="product-icon">📘</div>
@@ -332,6 +343,7 @@ button:disabled{opacity:.65;cursor:not-allowed;}
                 <button type="button" class="buy-btn" onclick="buyProduct('guide','دليل المحادثة التفاعلي',0.1)">اشترِ بـ π</button>
             </div>
         </div>
+
         <div class="product">
             <div class="row">
                 <div class="product-icon">🎓</div>
@@ -346,6 +358,7 @@ button:disabled{opacity:.65;cursor:not-allowed;}
                 <button type="button" class="buy-btn" onclick="buyProduct('course','كورس الإنجليزية الشاملة',0.25)">اشترِ بـ π</button>
             </div>
         </div>
+
         <div class="product">
             <div class="row">
                 <div class="product-icon">🗣️</div>
@@ -368,24 +381,26 @@ button:disabled{opacity:.65;cursor:not-allowed;}
     <header class="topbar"><strong>⚙️ الإعدادات والمعلومات</strong></header>
     <main class="content">
         <div class="setting">
-            <div class="row">
-                <strong>🌐 لغة التطبيق / Language</strong>
-                <button type="button" onclick="showWelcome()">تغيير</button>
-            </div>
+            <div class="row"><strong>🌐 لغة التطبيق</strong><button type="button" onclick="showWelcome()">تغيير</button></div>
         </div>
         <div class="setting">
-            <div class="row">
-                <strong>📢 مشاركة التطبيق</strong>
-                <button type="button" onclick="openShareModal()">مشاركة</button>
-            </div>
+            <div class="row"><strong>📢 مشاركة التطبيق</strong><button type="button" onclick="openShareModal()">مشاركة</button></div>
         </div>
         <div class="setting">
-            <strong>ℹ️ ملاحظة الدفع والخادم</strong>
-            <p class="muted" style="margin-top:8px;line-height:1.6;">إذا ظهرت «انتهت صلاحية الدفع»، فتأكد من عمل مساري <code>/api/approve</code> و<code>/api/complete</code> على الخادم مع <code>PI_API_KEY</code>.</p>
+            <strong>ℹ️ نبذة عن RadyLingua</strong>
+            <p class="muted" style="margin-top:8px;line-height:1.6;">تطبيق تعليمي تفاعلي يعتمد على Pi Network لتعلم الإنجليزية بالعربية أولًا.</p>
         </div>
         <div class="setting">
-            <strong>👨‍💻 معلومات المطور</strong>
+            <strong>👨‍💻 معلومات المطور والتواصل</strong>
             <p class="muted" style="margin-top:8px;line-height:1.6;">Ismail Ahmed Ismail<br>asmaylalrdy744@gmail.com</p>
+        </div>
+        <div class="setting">
+            <strong>🔒 سياسة الخصوصية</strong>
+            <p class="muted" style="margin-top:8px;line-height:1.6;">يتم حفظ تقدمك وإحصائياتك محليًا على جهازك.</p>
+        </div>
+        <div class="setting">
+            <strong>📄 شروط الاستخدام</strong>
+            <p class="muted" style="margin-top:8px;line-height:1.6;">الاستخدام مخصص لأغراض التعلم الشخصي.</p>
         </div>
     </main>
 </section>
@@ -394,14 +409,14 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 <nav id="bottomNav" class="bottom-nav">
     <button type="button" class="nav-btn active" data-screen="homeScreen" onclick="openScreen('homeScreen')"><span class="icon">🏠</span>الرئيسية</button>
     <button type="button" class="nav-btn" data-screen="lessonsScreen" onclick="openScreen('lessonsScreen')"><span class="icon">📚</span>الدروس</button>
-    <button type="button" class="nav-btn" data-screen="chatScreen" onclick="openScreen('chatScreen')"><span class="icon">💬</span>AI Chat</button>
+    <button type="button" class="nav-btn" data-screen="chatScreen" onclick="openScreen('chatScreen')"><span class="icon">💬</span>المواقف</button>
     <button type="button" class="nav-btn" data-screen="achievementsScreen" onclick="openScreen('achievementsScreen')"><span class="icon">🏆</span>إنجازاتي</button>
     <button type="button" class="nav-btn" data-screen="storeScreen" onclick="openScreen('storeScreen')"><span class="icon">🛒</span>المتجر</button>
     <button type="button" class="nav-btn" data-screen="settingsScreen" onclick="openScreen('settingsScreen')"><span class="icon">⚙️</span>الإعدادات</button>
 </nav>
 
 <div id="chatInput" class="chat-input">
-    <input id="messageInput" type="text" placeholder="اكتب بالإنجليزية...">
+    <input id="messageInput" type="text" placeholder="اكتب ردك بالإنجليزية...">
     <button type="button" onclick="sendMessage()">➤</button>
 </div>
 </div>
@@ -410,14 +425,15 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 <div id="shareModal" class="modal">
     <div class="modal-box">
         <button type="button" class="close" onclick="closeModal('shareModal')">×</button>
-        <h3>📢 مشاركة الرابط</h3>
+        <h3>📢 اختر منصة لمشاركة الرابط</h3>
         <div class="share-grid">
             <button type="button" class="share-btn-item whatsapp" onclick="shareTo('whatsapp')">واتساب</button>
             <button type="button" class="share-btn-item telegram" onclick="shareTo('telegram')">تلغرام</button>
             <button type="button" class="share-btn-item facebook" onclick="shareTo('facebook')">فيس بوك</button>
             <button type="button" class="share-btn-item x" onclick="shareTo('x')">منصة X</button>
-            <button type="button" class="share-btn-item copy" onclick="shareTo('copy')">📋 نسخ الرابط</button>
+            <button type="button" class="share-btn-item copy" onclick="shareTo('copy')">📋 نسخ رابط المنصة</button>
         </div>
+        <button type="button" class="secondary-btn" style="width:100%;justify-content:center;" onclick="closeModal('shareModal')">إغلاق</button>
     </div>
 </div>
 
@@ -425,13 +441,13 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 <div id="challengeModal" class="modal">
     <div class="modal-box">
         <button type="button" class="close" onclick="closeModal('challengeModal')">×</button>
-        <h2>⚡ تحدي ترتيب الكلمات</h2>
-        <p>رتّب الكلمات لتكوين جملة صحيحة:</p>
-        <div id="selectedWords" class="example-box" style="min-height:48px;"></div>
+        <h2>⚡ رتّب الجملة</h2>
+        <p>المعنى: <strong>أريد أن أتعلم الإنجليزية</strong></p>
+        <div id="selectedWords" class="example-box"></div>
         <div id="wordBank" class="word-bank"></div>
         <div class="row">
             <button type="button" class="secondary-btn" onclick="resetChallengeWords()">إعادة</button>
-            <button type="button" class="primary-btn" style="margin-top:0;" onclick="checkChallenge()">تحقق</button>
+            <button type="button" class="primary-btn" style="width:auto;" onclick="checkChallenge()">تحقق</button>
         </div>
     </div>
 </div>
@@ -440,434 +456,102 @@ button:disabled{opacity:.65;cursor:not-allowed;}
 </div>
 
 <script>
-const STORAGE_KEY = "rady_state_v3";
-let state = loadState();
-let currentUser = null;
-let piReady = false;
-let currentLevelFilter = "all";
-let currentTopic = "general";
-let selectedChallenge = [];
-const challengeTarget = ["I", "want", "to", "learn", "English"];
+const STORAGE_KEY="rady_state_v5";
+let state=loadState(),currentUser=null,piReady=false,currentLevel="beginner",lessonIndex=1,currentTopic="doctor",selectedChallenge=[];
+const challengeTarget=["I","want","to","learn","English"];
 
-const topicsMeta = {
-    general: { label: "محادثة عامة", intro: "👋 مرحباً! اكتب جملة بالإنجليزية للرد عليها.", reply: "Great sentence! Can you add one more detail?" },
-    doctor: { label: "زيارة الطبيب", intro: "🏥 Doctor: Hello, what symptoms do you have today?", reply: "Doctor: I see. How long have you felt this way?" },
-    shopping: { label: "التسوق", intro: "🛍️ Clerk: Welcome! Are you looking for a specific item?", reply: "Clerk: That one is on sale today. Would you like to try it?" },
-    hotel: { label: "الفندق والسفر", intro: "🏨 Reception: Good evening! Do you have a reservation?", reply: "Reception: Your room is ready on the third floor." },
-    job: { label: "مقابلة عمل", intro: "💼 Interviewer: Tell me a little about yourself.", reply: "Interviewer: Good answer. What is your biggest strength?" }
+const topicsData={
+  doctor:{label:"زيارة الطبيب",intro:"🏥 الطبيب: أهلاً، ما الأعراض التي تشعر بها؟\nDoctor: Hello, what symptoms do you have?",reply:"✅ الترجمة: أفهمك. منذ متى تشعر بهذا؟\nDoctor: I see. How long have you felt this way?"},
+  shopping:{label:"التسوق",intro:"🛍️ البائع: أهلاً بك! هل تبحث عن شيء معين؟\nClerk: Welcome! Are you looking for something?",reply:"✅ الترجمة: هذا المنتج عليه عرض اليوم.\nClerk: That item is on sale today."},
+  hotel:{label:"الفندق والسفر",intro:"🏨 الاستقبال: مساء الخير، هل لديك حجز؟\nReception: Good evening, do you have a reservation?",reply:"✅ الترجمة: غرفتك جاهزة في الطابق الثالث.\nReception: Your room is ready on the third floor."},
+  job:{label:"مقابلة عمل",intro:"💼 المحاور: حدثني قليلًا عن نفسك.\nInterviewer: Tell me about yourself.",reply:"✅ الترجمة: إجابة جيدة، ما أبرز نقاط قوتك؟\nInterviewer: Good answer. What is your biggest strength?"}
+};
+const topicThreads={doctor:[],shopping:[],hotel:[],job:[]};
+
+const wordBanks={
+  beginner:[
+    {en:"Hello",ar:"مرحبًا",ex:"Hello, how are you?",exAr:"مرحبًا، كيف حالك؟"},
+    {en:"Water",ar:"ماء",ex:"I need water.",exAr:"أحتاج إلى ماء."},
+    {en:"Book",ar:"كتاب",ex:"Open the book.",exAr:"افتح الكتاب."},
+    {en:"Name",ar:"اسم",ex:"My name is Ali.",exAr:"اسمي علي."},
+    {en:"Help",ar:"مساعدة",ex:"Please help me.",exAr:"من فضلك ساعدني."}
+  ],
+  intermediate:[
+    {en:"Ticket",ar:"تذكرة",ex:"Where is my ticket?",exAr:"أين تذكرتي؟"},
+    {en:"Price",ar:"سعر",ex:"What is the price?",exAr:"ما هو السعر؟"},
+    {en:"Address",ar:"عنوان",ex:"Write your address.",exAr:"اكتب عنوانك."},
+    {en:"Schedule",ar:"جدول",ex:"Check the schedule.",exAr:"راجع الجدول."}
+  ],
+  advanced:[
+    {en:"Agreement",ar:"اتفاق",ex:"We signed the agreement.",exAr:"وقعنا الاتفاق."},
+    {en:"Proposal",ar:"مقترح",ex:"Review the proposal.",exAr:"راجع المقترح."},
+    {en:"Negotiation",ar:"تفاوض",ex:"Negotiation starts now.",exAr:"يبدأ التفاوض الآن."}
+  ]
 };
 
-const lessons = [
-    {
-        id: 1, level: "beginner", levelAr: "مبتدئ", title: "الدرس 1: أساسيات مبتدئ (5 كلمات)", xp: 50,
-        items: [
-            { en: "Hello", ar: "مرحبًا", ex: "Hello, how are you today?" },
-            { en: "Thank you", ar: "شكرًا لك", ex: "Thank you for your help." },
-            { en: "Please", ar: "من فضلك", ex: "Please open the book." },
-            { en: "Water", ar: "ماء", ex: "I need a glass of water." },
-            { en: "Learn", ar: "يتعلم", ex: "We learn English every day." }
-        ],
-        quiz: { q: "ما معنى كلمة Water؟", options: ["كتاب", "ماء", "مدرسة"], answer: "ماء" }
-    },
-    {
-        id: 2, level: "beginner", levelAr: "مبتدئ", title: "الدرس 2: التعريف بالنفس", xp: 60,
-        items: [
-            { en: "Name", ar: "اسم", ex: "My name is Ismail." },
-            { en: "Country", ar: "بلد", ex: "I am from Sudan." }
-        ],
-        quiz: { q: "ما معنى Country؟", options: ["بلد", "ساعة", "طعام"], answer: "بلد" }
-    },
-    {
-        id: 3, level: "intermediate", levelAr: "متوسط", title: "الدرس 3: السفر والمطار", xp: 75,
-        items: [
-            { en: "Ticket", ar: "تذكرة", ex: "Where is my flight ticket?" },
-            { en: "Gate", ar: "بوابة", ex: "The boarding gate is open." }
-        ],
-        quiz: { q: "ما معنى Ticket؟", options: ["حقيبة", "تذكرة", "فندق"], answer: "تذكرة" }
-    },
-    {
-        id: 4, level: "intermediate", levelAr: "متوسط", title: "الدرس 4: التسوق والأسعار", xp: 80,
-        items: [
-            { en: "Price", ar: "سعر", ex: "What is the price of this?" },
-            { en: "Discount", ar: "خصم", ex: "Do you offer a discount?" }
-        ],
-        quiz: { q: "ما معنى Discount؟", options: ["خصم", "فاتورة", "حجز"], answer: "خصم" }
-    },
-    {
-        id: 5, level: "advanced", levelAr: "متقدم", title: "الدرس 5: مقابلات العمل", xp: 100,
-        items: [
-            { en: "Experience", ar: "خبرة", ex: "I have three years of experience." },
-            { en: "Responsibility", ar: "مسؤولية", ex: "I am ready for this responsibility." }
-        ],
-        quiz: { q: "ما معنى Experience؟", options: ["خبرة", "إجازة", "راتب"], answer: "خبرة" }
-    },
-    {
-        id: 6, level: "advanced", levelAr: "متقدم", title: "الدرس 6: الإنجليزية التجارية", xp: 120,
-        items: [
-            { en: "Agreement", ar: "اتفاق", ex: "We signed the agreement today." },
-            { en: "Proposal", ar: "مقترح", ex: "Please review our proposal." }
-        ],
-        quiz: { q: "ما معنى Proposal؟", options: ["مقترح", "تأخير", "شكوى"], answer: "مقترح" }
-    }
-];
+function loadState(){try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");return{lang:r.lang==="en"?"en":"ar",xp:+r.xp||0,streak:+r.streak||0,lastChallengeDay:r.lastChallengeDay||"",completedKeys:Array.isArray(r.completedKeys)?r.completedKeys:[],unlocked:Array.isArray(r.unlocked)?r.unlocked:[]};}catch(_){return{lang:"ar",xp:0,streak:0,lastChallengeDay:"",completedKeys:[],unlocked:[]};}}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(_){}}
+window.addEventListener("load",()=>{try{if(window.Pi&&typeof window.Pi.init==="function"){window.Pi.init({version:"2.0",sandbox:true});piReady=true;}}catch(_){}selectLanguage(state.lang,true);selectChatTopic("doctor",true);updateUI();});
+function selectLanguage(lang,silent){state.lang=lang==="en"?"en":"ar";saveState();document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==="en"?"ltr":"rtl";document.getElementById("langArBtn").classList.toggle("selected",state.lang==="ar");document.getElementById("langEnBtn").classList.toggle("selected",state.lang==="en");if(!silent)showToast(state.lang==="en"?"English":"العربية");}
+function loginWithPi(){if(!window.Pi||!piReady){showToast("Pi SDK غير متاح — يمكنك المتابعة كضيف");return;}window.Pi.authenticate(["username","payments"],onIncompletePaymentFound).then(a=>{currentUser=a&&a.user||{username:"PiUser"};startApp(currentUser.username);}).catch(()=>showToast("فشلت مصادقة Pi"));}
+function startApp(u){document.getElementById("welcomeScreen").classList.remove("active");document.getElementById("mainApp").style.display="block";document.getElementById("bottomNav").classList.add("active");document.getElementById("welcomeUser").textContent="أهلاً بك "+u+" 👋";updateUI();openScreen("homeScreen");}
+function showWelcome(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("mainApp").style.display="none";document.getElementById("bottomNav").classList.remove("active");document.getElementById("chatInput").classList.remove("active");document.getElementById("welcomeScreen").classList.add("active");}
+function openScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));const t=document.getElementById(id);if(t)t.classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));document.getElementById("chatInput").classList.toggle("active",id==="chatScreen");if(id==="lessonsScreen")renderLesson();window.scrollTo({top:0,behavior:"smooth"});}
+function reloadApp(){window.location.reload();}
 
-function loadState() {
-    try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return {
-            lang: raw.lang === "en" ? "en" : "ar",
-            xp: Number(raw.xp || 0),
-            streak: Number(raw.streak || 0),
-            lastChallengeDay: raw.lastChallengeDay || "",
-            completedLessons: Array.isArray(raw.completedLessons) ? raw.completedLessons : [],
-            unlocked: Array.isArray(raw.unlocked) ? raw.unlocked : []
-        };
-    } catch (_) {
-        return { lang:"ar", xp:0, streak:0, lastChallengeDay:"", completedLessons:[], unlocked:[] };
-    }
+function setLevel(lvl){currentLevel=lvl;lessonIndex=1;document.querySelectorAll(".level-tab").forEach(t=>t.classList.toggle("active",t.dataset.level===lvl));renderLesson();}
+function changeLessonIndex(d){lessonIndex=Math.max(1,lessonIndex+d);renderLesson();}
+function buildLesson(level,idx){
+  const bank=wordBanks[level]||wordBanks.beginner;
+  const shift=(idx-1)%bank.length;
+  const items=bank.map((_,i)=>bank[(i+shift)%bank.length]);
+  const target=items[0];
+  const opts=[target.ar,bank[(shift+1)%bank.length].ar,bank[(shift+2)%bank.length].ar].filter((v,i,a)=>a.indexOf(v)===i);
+  const key=`${level}_${idx}`;
+  return {key,idx,level,title:`الدرس ${idx} (${level==="beginner"?"مبتدئ":level==="intermediate"?"متوسط":"متقدم"})`,xp:40+(idx%3)*15,items,quiz:{q:`ما معنى كلمة ${target.en}؟`,options:opts,answer:target.ar}};
 }
-function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
-
-window.addEventListener("load", () => {
-    try {
-        if (window.Pi && typeof window.Pi.init === "function") {
-            window.Pi.init({ version: "2.0", sandbox: true });
-            piReady = true;
-        }
-    } catch (_) { piReady = false; }
-    applyLanguage(state.lang);
-    updateUI();
-});
-
-function selectLanguage(lang) {
-    state.lang = lang === "en" ? "en" : "ar";
-    saveState();
-    applyLanguage(state.lang);
-    showToast(lang === "en" ? "Language set to English" : "تم اختيار العربية");
+function renderLesson(){
+  const l=buildLesson(currentLevel,lessonIndex);
+  const done=state.completedKeys.includes(l.key);
+  document.getElementById("lessonPagerLabel").textContent=l.title;
+  const c=document.getElementById("lessonsContainer");
+  c.innerHTML=`<div class="lesson"><div class="row"><div class="lesson-number">${l.idx}</div><div style="flex:1;"><h3>${l.title}</h3><div class="lesson-meta">+${l.xp} XP • غير محدود</div></div></div>${l.items.map(it=>`<div class="word-row"><strong>${it.en}</strong> — ${it.ar}<br><span>${it.ex}</span><br><span class="muted">الترجمة: ${it.exAr}</span><br><button type="button" class="speak-btn" onclick="speakText('${esc(it.en)}')">🔊 كلمة</button><button type="button" class="speak-btn" onclick="speakText('${esc(it.ex)}')">🔊 جملة</button></div>`).join("")}<div class="quiz-box"><strong>${l.quiz.q}</strong>${l.quiz.options.map(o=>`<button type="button" class="quiz-opt" data-o="${esc(o)}">${o}</button>`).join("")}<div class="muted">${done?"✓ مكتمل":""}</div></div></div>`;
+  c.querySelectorAll(".quiz-opt").forEach(b=>b.onclick=()=>{if(b.dataset.o!==l.quiz.answer){showToast("حاول مرة أخرى");return;}if(!state.completedKeys.includes(l.key)){state.completedKeys.push(l.key);state.xp+=l.xp;saveState();updateUI();showToast("+"+l.xp+" XP");}renderLesson();});
 }
-function applyLanguage(lang) {
-    const isEn = lang === "en";
-    document.documentElement.lang = isEn ? "en" : "ar";
-    document.documentElement.dir = isEn ? "ltr" : "rtl";
-    document.getElementById("langArBtn").classList.toggle("selected", !isEn);
-    document.getElementById("langEnBtn").classList.toggle("selected", isEn);
+function renderDailyLesson(){
+  const dayNum=(new Date().getDate()%50)+1;
+  const l=buildLesson("beginner",dayNum);
+  document.getElementById("dailyLessonHome").innerHTML=`<div class="lesson"><strong>${l.title} (متجدد)</strong><div class="muted">${l.items[0].en} — ${l.items[0].ar}</div><button type="button" class="lesson-btn" onclick="currentLevel='beginner';lessonIndex=${dayNum};openScreen('lessonsScreen')">افتح الدرس</button></div>`;
 }
 
-function loginWithPi() {
-    if (!window.Pi || !piReady || typeof window.Pi.authenticate !== "function") {
-        showToast("Pi SDK غير متاح هنا — يمكنك المتابعة كضيف");
-        return;
-    }
-    window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound)
-        .then(auth => {
-            currentUser = auth && auth.user ? auth.user : { username: "PiUser" };
-            showToast("تم الدخول بنجاح: " + currentUser.username);
-            startApp(currentUser.username);
-        })
-        .catch(() => showToast("فشلت مصادقة Pi — يمكنك المتابعة كضيف"));
+function speakText(txt){if(!("speechSynthesis"in window)){showToast("المتصفح لا يدعم النطق");return;}try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";window.speechSynthesis.speak(u);}catch(_){showToast("تعذر النطق");}}
+
+function startChallenge(){resetChallengeWords();document.getElementById("challengeModal").classList.add("show");}
+function resetChallengeWords(){selectedChallenge=[];const bank=document.getElementById("wordBank");bank.innerHTML="";["English","want","I","learn","to"].forEach(w=>{const b=document.createElement("button");b.type="button";b.className="word-chip";b.textContent=w;b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");selectedChallenge.push(w);document.getElementById("selectedWords").textContent=selectedChallenge.join(" ");};bank.appendChild(b);});document.getElementById("selectedWords").textContent="";}
+function checkChallenge(){if(selectedChallenge.join(" ")!==challengeTarget.join(" ")){showToast("الترتيب غير صحيح");return;}const td=new Date().toISOString().slice(0,10);if(state.lastChallengeDay!==td){state.streak++;state.lastChallengeDay=td;state.xp+=25;saveState();updateUI();showToast("+25 XP");}closeModal("challengeModal");}
+
+function selectChatTopic(topic,silent){
+  currentTopic=topicsData[topic]?topic:"doctor";
+  document.querySelectorAll("[data-topic]").forEach(b=>b.classList.toggle("active-topic",b.dataset.topic===currentTopic));
+  document.getElementById("chatTopicLabel").textContent="الموقف: "+topicsData[currentTopic].label;
+  if(!topicThreads[currentTopic].length){topicThreads[currentTopic].push({role:"bot",text:topicsData[currentTopic].intro});}
+  renderChatThread();
+  if(!silent)showToast("تم الانتقال إلى "+topicsData[currentTopic].label);
 }
-function guestComingSoon(provider) { showToast(provider + " — قريباً"); }
-function startApp(username) {
-    document.getElementById("welcomeScreen").classList.remove("active");
-    document.getElementById("mainApp").style.display = "block";
-    document.getElementById("bottomNav").classList.add("active");
-    document.getElementById("welcomeUser").textContent = "أهلاً بك " + username + " 👋";
-    updateUI();
-    openScreen("homeScreen");
-}
-function showWelcome() {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    document.getElementById("mainApp").style.display = "none";
-    document.getElementById("bottomNav").classList.remove("active");
-    document.getElementById("chatInput").classList.remove("active");
-    document.getElementById("welcomeScreen").classList.add("active");
-}
-function openScreen(id) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    const target = document.getElementById(id);
-    if (target) target.classList.add("active");
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.screen === id));
-    document.getElementById("chatInput").classList.toggle("active", id === "chatScreen");
-    if (id === "lessonsScreen") renderLessons();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-function reloadApp() { window.location.reload(); }
+function resetTopicChat(){topicThreads[currentTopic]=[{role:"bot",text:topicsData[currentTopic].intro}];renderChatThread();}
+function renderChatThread(){const box=document.getElementById("chatMessages");box.innerHTML="";topicThreads[currentTopic].forEach(m=>{const d=document.createElement("div");d.className="message "+m.role;d.textContent=m.text;box.appendChild(d);});}
+function sendMessage(){const inp=document.getElementById("messageInput"),msg=inp.value.trim();if(!msg)return;topicThreads[currentTopic].push({role:"user",text:msg});topicThreads[currentTopic].push({role:"bot",text:topicsData[currentTopic].reply});inp.value="";renderChatThread();}
 
-function setLevelFilter(level) {
-    currentLevelFilter = level;
-    document.querySelectorAll(".level-tab").forEach(t => t.classList.toggle("active", t.dataset.level === level));
-    renderLessons();
-}
+function onIncompletePaymentFound(p){if(p&&p.identifier)fetch("/api/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:p.identifier,txid:p.transaction&&p.transaction.txid})}).catch(()=>{});}
+function buyProduct(key,title,price){if(!window.Pi||!piReady){showToast("الدفع داخل Pi Browser فقط");return;}if(!currentUser){showToast("سجّل دخولك عبر Pi أولاً");return;}window.Pi.createPayment({amount:price,memo:"RadyLingua Test - "+title,metadata:{item:key}},{onReadyForServerApproval:paymentId=>fetch("/api/approve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId})}).then(r=>{if(!r.ok)throw 0;showToast("تمت الموافقة");}).catch(()=>showToast("فشل /api/approve")),onReadyForServerCompletion:(paymentId,txid)=>fetch("/api/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId,txid})}).then(r=>{if(!r.ok)throw 0;if(!state.unlocked.includes(key)){state.unlocked.push(key);saveState();updateUI();}showToast("تم فتح "+title);}).catch(()=>showToast("فشل /api/complete")),onCancel:()=>showToast("تم إلغاء الدفع"),onError:()=>showToast("فشل الدفع")});}
 
-function renderLessons() {
-    const container = document.getElementById("lessonsContainer");
-    if (!container) return;
-    container.innerHTML = "";
-    const filtered = currentLevelFilter === "all" ? lessons : lessons.filter(l => l.level === currentLevelFilter);
+function openShareModal(){document.getElementById("shareModal").classList.add("show");}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+function shareTo(p){const u=encodeURIComponent(location.href),t=encodeURIComponent("تعلم الإنجليزية مع RadyLingua!");if(p==="whatsapp")open(`https://api.whatsapp.com/send?text=${t}%20${u}`,"_blank");else if(p==="telegram")open(`https://t.me/share/url?url=${u}&text=${t}`,"_blank");else if(p==="facebook")open(`https://www.facebook.com/sharer/sharer.php?u=${u}`,"_blank");else if(p==="x")open(`https://twitter.com/intent/tweet?text=${t}&url=${u}`,"_blank");else navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>showToast("تم نسخ الرابط"));closeModal("shareModal");}
 
-    filtered.forEach(lesson => {
-        const done = state.completedLessons.includes(lesson.id);
-        const card = document.createElement("div");
-        card.className = "lesson";
-        const wordsHtml = lesson.items.map(it => `
-            <div class="word-row">
-                <strong>${it.en}</strong> — ${it.ar}<br>
-                <span class="muted">${it.ex}</span><br>
-                <button type="button" class="speak-btn" onclick="speakText('${escapeAttr(it.en)}')">🔊 كلمة</button>
-                <button type="button" class="speak-btn" onclick="speakText('${escapeAttr(it.ex)}')">🔊 جملة</button>
-            </div>
-        `).join("");
-        const optsHtml = lesson.quiz.options.map(opt => `
-            <button type="button" class="quiz-opt" data-lesson="${lesson.id}" data-opt="${escapeAttr(opt)}">${opt}</button>
-        `).join("");
-
-        card.innerHTML = `
-            <div class="row">
-                <div class="lesson-number">${lesson.id}</div>
-                <div style="flex:1;">
-                    <h3>${lesson.title}</h3>
-                    <div class="lesson-meta">${lesson.levelAr} • +${lesson.xp} XP</div>
-                </div>
-            </div>
-            ${wordsHtml}
-            <div class="quiz-box">
-                <strong>اختبار الدرس: ${lesson.quiz.q}</strong>
-                <div>${optsHtml}</div>
-                <div class="muted">${done ? "✓ مكتمل" : ""}</div>
-            </div>
-        `;
-        container.appendChild(card);
-    });
-
-    container.querySelectorAll(".quiz-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-            const id = Number(btn.dataset.lesson);
-            const chosen = btn.dataset.opt;
-            const lesson = lessons.find(l => l.id === id);
-            if (!lesson) return;
-            if (chosen !== lesson.quiz.answer) {
-                showToast("إجابة غير صحيحة، حاول مرة أخرى");
-                return;
-            }
-            if (!state.completedLessons.includes(id)) {
-                state.completedLessons.push(id);
-                state.xp += lesson.xp;
-                saveState();
-                updateUI();
-                showToast("أحسنت! +" + lesson.xp + " XP");
-            }
-            renderLessons();
-        });
-    });
-
-    const pct = Math.round((state.completedLessons.length / lessons.length) * 100);
-    document.getElementById("courseProgress").style.width = pct + "%";
-    document.getElementById("courseProgressText").textContent = pct + "% مكتمل (" + state.completedLessons.length + "/" + lessons.length + ")";
-}
-
-function renderDailyLesson() {
-    const el = document.getElementById("dailyLessonHome");
-    if (!el) return;
-    const nextLesson = lessons.find(l => !state.completedLessons.includes(l.id)) || lessons[0];
-    const done = state.completedLessons.includes(nextLesson.id);
-    el.innerHTML = `
-        <div class="lesson">
-            <strong>${nextLesson.title} (${nextLesson.levelAr})</strong>
-            <button type="button" class="lesson-btn ${done ? "completed" : ""}" onclick="openScreen('lessonsScreen')">
-                ${done ? "✓ جميع الدروس مكتملة — مراجعة" : "ابدأ الدرس التالي"}
-            </button>
-        </div>
-    `;
-}
-
-function speakText(text) {
-    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-        showToast("المتصفح لا يدعم نطق النصوص");
-        return;
-    }
-    try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-US";
-        u.onerror = () => showToast("تعذر تشغيل النطق في هذا المتصفح");
-        window.speechSynthesis.speak(u);
-    } catch (_) { showToast("المتصفح لا يدعم نطق النصوص"); }
-}
-
-function startChallenge() {
-    resetChallengeWords();
-    document.getElementById("challengeModal").classList.add("show");
-}
-function resetChallengeWords() {
-    selectedChallenge = [];
-    const bank = ["English", "want", "I", "learn", "to"];
-    const bankEl = document.getElementById("wordBank");
-    bankEl.innerHTML = "";
-    bank.forEach(w => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "word-chip";
-        b.textContent = w;
-        b.onclick = () => {
-            if (b.classList.contains("used")) return;
-            b.classList.add("used");
-            selectedChallenge.push({ w, btn: b });
-            document.getElementById("selectedWords").textContent = selectedChallenge.map(x => x.w).join(" ");
-        };
-        bankEl.appendChild(b);
-    });
-    document.getElementById("selectedWords").textContent = "";
-}
-function checkChallenge() {
-    const attempt = selectedChallenge.map(x => x.w).join(" ");
-    if (attempt !== challengeTarget.join(" ")) {
-        showToast("الترتيب غير صحيح، أعد المحاولة");
-        return;
-    }
-    const today = new Date().toISOString().slice(0, 10);
-    if (state.lastChallengeDay !== today) {
-        state.streak += 1;
-        state.lastChallengeDay = today;
-        state.xp += 25;
-        saveState();
-        updateUI();
-        showToast("ممتاز! +25 XP وتم حفظ السلسلة");
-    } else {
-        showToast("أنهيت تحدي اليوم بالفعل");
-    }
-    closeModal("challengeModal");
-}
-
-function onIncompletePaymentFound(payment) {
-    if (payment && payment.identifier) {
-        fetch("/api/complete", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ paymentId: payment.identifier, txid: payment.transaction && payment.transaction.txid })
-        }).catch(() => {});
-    }
-}
-
-function buyProduct(key, title, price) {
-    if (!window.Pi || !piReady || typeof window.Pi.createPayment !== "function") {
-        showToast("الدفع عبر Pi متاح داخل Pi Browser فقط");
-        return;
-    }
-    if (!currentUser) {
-        showToast("يرجى تسجيل الدخول عبر Pi أولاً");
-        return;
-    }
-    window.Pi.createPayment({
-        amount: price,
-        memo: "RadyLingua Test - " + title,
-        metadata: { item: key }
-    }, {
-        onReadyForServerApproval: function(paymentId) {
-            fetch("/api/approve", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId })
-            })
-            .then(r => { if (!r.ok) throw new Error("approve_failed"); return r.json(); })
-            .then(() => showToast("تمت موافقة الخادم على الدفع"))
-            .catch(() => showToast("تعذر إتمام موافقة الخادم (/api/approve)"));
-        },
-        onReadyForServerCompletion: function(paymentId, txid) {
-            fetch("/api/complete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId, txid })
-            })
-            .then(r => { if (!r.ok) throw new Error("complete_failed"); return r.json(); })
-            .then(() => {
-                if (!state.unlocked.includes(key)) {
-                    state.unlocked.push(key);
-                    saveState();
-                    updateUI();
-                }
-                showToast("تم إكمال الدفع وفتح المحتوى: " + title);
-            })
-            .catch(() => showToast("تعذر تأكيد إكمال الدفع على الخادم"));
-        },
-        onCancel: () => showToast("تم إلغاء الدفع — لم يُفتح المحتوى"),
-        onError: () => showToast("فشل الدفع — لم يُفتح المحتوى")
-    });
-}
-
-function selectChatTopic(topic) {
-    currentTopic = topicsMeta[topic] ? topic : "general";
-    document.querySelectorAll("[data-topic]").forEach(b => b.classList.toggle("active-topic", b.dataset.topic === currentTopic));
-    document.getElementById("chatTopicLabel").textContent = "الموقف الحالي: " + topicsMeta[currentTopic].label;
-    const box = document.getElementById("chatMessages");
-    const botEl = document.createElement("div");
-    botEl.className = "message bot";
-    botEl.textContent = topicsMeta[currentTopic].intro;
-    box.appendChild(botEl);
-    box.scrollTop = box.scrollHeight;
-}
-function sendMessage() {
-    const input = document.getElementById("messageInput");
-    const msg = input.value.trim();
-    if (!msg) return;
-    const box = document.getElementById("chatMessages");
-
-    const userEl = document.createElement("div");
-    userEl.className = "message user";
-    userEl.textContent = msg;
-    box.appendChild(userEl);
-
-    const botEl = document.createElement("div");
-    botEl.className = "message bot";
-    botEl.textContent = topicsMeta[currentTopic].reply;
-    box.appendChild(botEl);
-
-    input.value = "";
-    box.scrollTop = box.scrollHeight;
-}
-
-function openShareModal() { document.getElementById("shareModal").classList.add("show"); }
-function closeModal(id) { document.getElementById(id).classList.remove("show"); }
-function shareTo(platform) {
-    const url = encodeURIComponent(window.location.href);
-    const text = encodeURIComponent("RadyLingua");
-    if (platform === "whatsapp") window.open(`https://api.whatsapp.com/send?text=${text}%20${url}`, "_blank");
-    else if (platform === "telegram") window.open(`https://t.me/share/url?url=${url}&text=${text}`, "_blank");
-    else if (platform === "facebook") window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, "_blank");
-    else if (platform === "x") window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
-    else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(window.location.href).then(() => showToast("تم نسخ الرابط"));
-    }
-    closeModal("shareModal");
-}
-
-function updateUI() {
-    document.getElementById("xpValue").textContent = state.xp;
-    document.getElementById("achievementXP").textContent = state.xp;
-    document.getElementById("daysValue").textContent = state.streak;
-    document.getElementById("achievementDays").textContent = state.streak;
-    document.getElementById("streakText").textContent = state.streak + " أيام متتالية";
-    document.getElementById("lessonCount").textContent = state.completedLessons.length;
-    document.getElementById("completedLessons").textContent = state.completedLessons.length;
-    const level = Math.max(1, Math.floor(state.xp / 200) + 1);
-    document.getElementById("levelValue").textContent = level;
-    document.getElementById("levelProgress").style.width = Math.max(10, ((state.xp % 200) / 200) * 100) + "%";
-
-    ["guide", "course", "speaking"].forEach(k => {
-        const b = document.getElementById("badge_" + k);
-        if (b) b.style.display = state.unlocked.includes(k) ? "inline-block" : "none";
-    });
-    document.getElementById("unlockedList").textContent = state.unlocked.length ? state.unlocked.join("، ") : "لا يوجد محتوى مفتوح بعد.";
-    renderDailyLesson();
-}
-
-function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
-}
-function escapeAttr(s) { return String(s).replace(/'/g, "&#39;").replace(/"/g, "&quot;"); }
+function updateUI(){document.getElementById("xpValue").textContent=state.xp;document.getElementById("achievementXP").textContent=state.xp;document.getElementById("daysValue").textContent=state.streak;document.getElementById("achievementDays").textContent=state.streak;document.getElementById("streakText").textContent=state.streak+" أيام متتالية";document.getElementById("lessonCount").textContent=state.completedKeys.length;document.getElementById("completedLessons").textContent=state.completedKeys.length;const lvl=Math.max(1,Math.floor(state.xp/200)+1);document.getElementById("levelValue").textContent=lvl;document.getElementById("levelProgress").style.width=Math.max(10,((state.xp%200)/200)*100)+"%";["guide","course","speaking"].forEach(k=>{const b=document.getElementById("badge_"+k);if(b)b.style.display=state.unlocked.includes(k)?"inline-block":"none";});document.getElementById("unlockedList").textContent=state.unlocked.length?state.unlocked.join("، "):"لا يوجد محتوى مفتوح بعد.";renderDailyLesson();}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),2600);}
+function esc(s){return String(s).replace(/'/g,"&#39;").replace(/"/g,"&quot;");}
 </script>
 </body>
 </html>
